@@ -26,6 +26,37 @@ Within this choice of bases we will use two techniques
 
 \section{Collocation methods in a practical example}
 
+The example below uses the Chebyshev polynomials, so let us recall them.
+For $k \ge 0$ and $x \in [-1,1]$, the Chebyshev polynomials are
+\begin{equation*}
+    T_k(x) = \cos(k \arccos x),
+    \qquad \text{that is,} \qquad
+    T_k(\cos\theta) = \cos(k\theta) \quad \text{for } \theta \in [0,\pi].
+\end{equation*}
+Notice that $T_0(x) = 1$ and $T_1(x) = x$ are polynomials.
+\begin{lemma}[Recurrence relation of the Chebyshev polynomials]
+    \label{lem:Chebyshev recurrence}
+    For $k \ge 1$ and $x \in [-1,1]$,
+    \begin{equation*}
+        T_{k+1}(x) = 2x\, T_k(x) - T_{k-1}(x).
+    \end{equation*}
+    Hence $T_k$ is a polynomial of degree $k$, with leading coefficient $2^{k-1}$ for $k \ge 1$.
+\end{lemma}
+\begin{proof}
+    Let $x = \cos\theta$ with $\theta \in [0,\pi]$. Adding
+    \begin{equation*}
+        \cos((k \pm 1)\theta) = \cos(k\theta)\cos\theta \mp \sin(k\theta)\sin\theta,
+    \end{equation*}
+    we obtain
+    \begin{equation*}
+        T_{k+1}(x) + T_{k-1}(x) = 2\cos\theta\cos(k\theta) = 2x\, T_k(x).
+    \end{equation*}
+    Since $T_0$ and $T_1$ are polynomials of degrees $0$ and $1$, by induction $T_{k+1}$ is a polynomial of degree $k+1$,
+    and its leading coefficient is twice the one of $T_k$.
+\end{proof}
+For example, $T_2(x) = 2x^2 - 1$ and $T_3(x) = 4x^3 - 3x$.\\
+We will come back to the Chebyshev polynomials in \Cref{sec:Chebyshev polynomials}.
+
 \begin{example}[Collocation for the Laplace equation using Chebyshev polynomials]
     \label{ex:collocation Laplace Chebyshev}
     Consider the Laplace equation
