@@ -225,18 +225,19 @@
 
 \begin{frame}{Fourier collocation vs Fourier--Galerkin}
     \begin{itemize}
-        \item Collocation is Galerkin with $\hat f_k$ replaced by $\tilde f_k$:\\
+        \item Collocation $u_N^{(\mathrm{coll})}$ is Galerkin $u_N^{(\mathrm{Gal})}$ with $\hat f_k$ replaced by $\tilde f_k$:\\
               the trapezoidal rule on the nodes, computed with the FFT.
         \item By aliasing, $\tilde f_k = \sum_{m \in \mathbb Z} \hat f_{k+Nm}$ (for $f \in H^1_p$), so
               \[
-                  u - u_N
-                  = \underbrace{\sum_{|k| > K} \frac{\hat f_k}{k^2} \phi_k}_{\text{Galerkin error}}
+                  u - u_N^{(\mathrm{coll})}
+                  = \underbrace{\sum_{|k| > K} \frac{\hat f_k}{k^2} \phi_k}_{u - u_N^{(\mathrm{Gal})}}
                   - \underbrace{\sum_{0 < |k| \le K} \frac{1}{k^2} \Big( \sum_{m \ne 0} \hat f_{k+Nm} \Big) \phi_k}_{\text{aliasing error}} .
               \]
         \item The aliasing error lies in the low frequencies, where $k^{-2}$ does not help.\\ For $f \in H^m_p$ with $m \ge 1$:
               \[
-                  \|u - u_N\|_{H^1(0,2\pi)} \le C N^{-m} \|f^{(m)}\|_{L^2(0,2\pi)}
-                  \qquad (\text{Galerkin: } N^{-(m+1)}).
+                  \|u - u_N^{(\mathrm{coll})}\|_{H^1} \le C N^{-m} \|f^{(m)}\|_{L^2},
+                  \qquad
+                  \|u - u_N^{(\mathrm{Gal})}\|_{H^1} \le C N^{-(m+1)} \|f^{(m)}\|_{L^2}.
               \]
     \end{itemize}
     \takeaway{Collocation needs no integrals, at the price of aliasing.\\ For smooth $f$ both converge faster than any power of $N$.}
