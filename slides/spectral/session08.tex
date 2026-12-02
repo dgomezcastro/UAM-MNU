@@ -82,6 +82,32 @@
     \takeaway{Equi-distant points are a bad idea (Runge's phenomenon, Session 10).}
 \end{frame}
 
+\begin{frame}{Recall: Chebyshev polynomials}
+    \begin{definition}[Chebyshev polynomials]
+        For $k \ge 0$ and $x \in [-1,1]$,
+        \[
+            T_k(x) = \cos(k \arccos x),
+            \qquad \text{that is,} \qquad
+            T_k(\cos\theta) = \cos(k\theta) \quad \text{for } \theta \in [0,\pi].
+        \]
+    \end{definition}
+    \begin{itemize}
+        \item $T_0(x) = 1$ and $T_1(x) = x$ are polynomials.
+        \item Recurrence: $T_{k+1}(x) = 2x\, T_k(x) - T_{k-1}(x)$ for $k \ge 1$.
+    \end{itemize}
+    \begin{proofsteps}[Proof of the recurrence]
+        Let $x = \cos\theta$. Adding $\cos((k \pm 1)\theta) = \cos(k\theta)\cos\theta \mp \sin(k\theta)\sin\theta$,
+        \[
+            T_{k+1}(x) + T_{k-1}(x) = 2\cos\theta\cos(k\theta) = 2x\, T_k(x).
+        \]
+    \end{proofsteps}
+    \begin{itemize}
+        \item By induction, $T_k$ is a polynomial of degree $k$ with leading coefficient $2^{k-1}$ ($k \ge 1$):\\
+              $T_2(x) = 2x^2 - 1$, \ $T_3(x) = 4x^3 - 3x$, \ \dots
+    \end{itemize}
+    \takeaway{We will come back to Chebyshev polynomials in \hyperlink{session10}{Session~10}.}
+\end{frame}
+
 \begin{frame}{Chebyshev--Gauss--Lobatto points}
     \begin{columns}[c,onlytextwidth]
         \begin{column}{.55\textwidth}
