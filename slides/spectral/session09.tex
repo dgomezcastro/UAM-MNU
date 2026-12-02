@@ -15,6 +15,7 @@
         \item Discrete Fourier series: interpolation $I_N$ and aliasing.
         \item Differentiation.
         \item Example: Fourier--Galerkin for the periodic Laplace equation.
+        \item Example: Fourier collocation for the same problem.
     \end{enumerate}
     \bigskip
     \takeaway{Fourier series are the natural basis for periodic problems:\\ derivatives become multiplications.}
@@ -200,18 +201,60 @@
     \takeaway{The order of convergence is limited only by the smoothness of $f$.}
 \end{frame}
 
+\begin{frame}{Example: periodic Laplace equation by Fourier collocation}
+    Same problem, with $f \in C_p([0,2\pi];\R)$. Let $N = 2K+1$ and $x_j = \frac{2\pi j}{N}$.
+    \[
+        \text{Find } u_N = \sum_{k=-K}^{K} c_k \phi_k \in S_N^\R
+        \text{ such that }
+        -u_N''(x_j) = f(x_j), \qquad j = 0, \dots, N-1.
+    \]
+    \begin{itemize}
+        \item Periodicity is in the basis: $N$ equations (all the nodes) for $N$ unknowns.
+        \item For $|k|, |l| \le K$, $|k - l| < N$: \ $\frac 1N \sum_j \phi_l(x_j) \overline{\phi_k(x_j)} = \delta_{kl}$.\\
+              Multiply by $\frac 1N \overline{\phi_k(x_j)}$ and add over $j$:
+              \[
+                  k^2 c_k = \tilde f_k, \qquad -K \le k \le K.
+              \]
+        \item $k = 0$: we need $\sum_j f(x_j) = 0$, which $\hat f_0 = 0$ does not imply \mbox{(try $f = \cos Nx$).}\\
+              In practice, subtract the mean of the samples, and fix $c_0 = 0$:
+              \[
+                  u_N = \sum_{0 < |k| \le K} \frac{\tilde f_k}{k^2} \phi_k .
+              \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Fourier collocation vs Fourier--Galerkin}
+    \begin{itemize}
+        \item Collocation is Galerkin with $\hat f_k$ replaced by $\tilde f_k$:\\
+              the trapezoidal rule on the nodes, computed with the FFT.
+        \item By aliasing, $\tilde f_k = \sum_{m \in \mathbb Z} \hat f_{k+Nm}$ (for $f \in H^1_p$), so
+              \[
+                  u - u_N
+                  = \underbrace{\sum_{|k| > K} \frac{\hat f_k}{k^2} \phi_k}_{\text{Galerkin error}}
+                  - \underbrace{\sum_{0 < |k| \le K} \frac{1}{k^2} \Big( \sum_{m \ne 0} \hat f_{k+Nm} \Big) \phi_k}_{\text{aliasing error}} .
+              \]
+        \item The aliasing error lies in the low frequencies, where $k^{-2}$ does not help.\\ For $f \in H^m_p$ with $m \ge 1$:
+              \[
+                  \|u - u_N\|_{H^1(0,2\pi)} \le C N^{-m} \|f^{(m)}\|_{L^2(0,2\pi)}
+                  \qquad (\text{Galerkin: } N^{-(m+1)}).
+              \]
+    \end{itemize}
+    \takeaway{Collocation needs no integrals, at the price of aliasing.\\ For smooth $f$ both converge faster than any power of $N$.}
+\end{frame}
+
 \begin{frame}{Summary and practice}
     \begin{itemize}
         \item $P_N u$: truncated Fourier series; error $O(N^{k-m})$ in $H^k$ for $u \in H^m_p$.
         \item $I_N u$: interpolation at $x_j = 2\pi j/N$; error $=$ truncation $+$ aliasing, same order.
         \item Derivatives: multiplication by $ik$ (FFT).
         \item Fourier--Galerkin for the periodic Laplacian: $u_N = Q_N u$.
+        \item Fourier collocation: $\hat f_k$ replaced by $\tilde f_k$ (FFT), plus an aliasing error.
     \end{itemize}
     \bigskip
     \textbf{Practice.} Exercise 6.1:
     \begin{itemize}
         \item Code the Fourier--Galerkin method for the periodic Laplacian\\ (use a library for the integrals $\hat f_k$).
-        \item Code the Fourier collocation method with $N = 2K+1$ nodes. Solvability requires $\sum_j f(x_j) = 0$: subtract the mean of the samples if necessary.
+        \item Code the Fourier collocation method (compute the $\tilde f_k$ with the FFT).
         \item Compare the errors as functions of $N$.
     \end{itemize}
     \bigskip

@@ -232,6 +232,67 @@ Now is a good time for an example.
     \end{align*}
 \end{remark}
 
+\begin{example}[Laplace equation with periodic conditions via Fourier collocation]
+    \label{ex:Laplace equation by Fourier collocation}
+    Consider the problem of \Cref{ex:Laplace equation by Fourier-Galerkin}, now with $f \in C_p([0,2\pi];\mathbb R)$, so that its point values are defined.
+    As there, let $N = 2K+1$ with $K \ge 1$, and take the nodes $x_j = \frac{2\pi j}{N}$ for $j \in \{0, \dots, N-1\}$.
+    The collocation method is to find $u_N \in S_N^{\mathbb R}$ such that
+    \begin{equation*}
+        -\frac{\diff^2 u_N}{\diff x^2}(x_j) = f(x_j), \qquad j \in \{0, \dots, N-1\}.
+    \end{equation*}
+    The periodic conditions are built into $S_N^{\mathbb R}$, and the node $2\pi$ is the same as $x_0 = 0$,
+    so we impose the equation at all the nodes: these are $N$ equations for $N$ unknowns.
+
+    For $-K \le k, l \le K$ we have $|k - l| \le 2K < N$, so the discrete orthogonality relation reads
+    \begin{equation*}
+        \frac 1 N \sum_{j=0}^{N-1} \phi_l(x_j) \overline \phi_k(x_j) = \delta_{kl}, \qquad -K \le k, l \le K.
+    \end{equation*}
+    Let $u_N = \sum_{k=-K}^K c_k \phi_k$, with $c_{-k} = \overline{c_k}$, so that $-u_N'' = \sum_{k=-K}^K k^2 c_k \phi_k$.
+    Multiplying the $j$-th collocation equation by $\frac 1 N \overline \phi_k(x_j)$ and adding over $j$, we obtain
+    \begin{equation*}
+        k^2 c_k = \tilde f_k, \qquad -K \le k \le K,
+    \end{equation*}
+    where $\tilde f_k = \frac 1 N \sum_{j=0}^{N-1} f(x_j) \overline \phi_k(x_j)$ are the discrete Fourier coefficients of $f$.
+    By the discrete orthogonality relation, the matrix $(\phi_k(x_j))_{j,k}$ is invertible (its inverse is $\frac 1 N$ times its conjugate transpose),
+    so the two systems are equivalent.
+
+    For $k = 0$ we obtain the discrete compatibility condition
+    \begin{equation*}
+        \tilde f_0 = \frac 1 N \sum_{j=0}^{N-1} f(x_j) = 0.
+    \end{equation*}
+    It does not follow from $\hat f_0 = 0$: by aliasing, $\tilde f_0 = \sum_{m \in \mathbb Z} \hat f_{mN}$.
+    For example, $f(x) = \cos(Nx)$ has $\hat f_0 = 0$, but $f(x_j) = 1$ for every $j$.
+    If necessary, we replace the samples by $f(x_j) - \tilde f_0$, which only changes the equation for $k = 0$.
+    As in the continuous problem, $c_0$ is not determined.
+    We fix $c_0 = 0$, which means $\int_0^{2\pi} u_N = 0$, and also $\sum_{j} u_N(x_j) = 0$. Hence
+    \begin{equation*}
+        u_N(x) = \sum_{0 < |k| \le K} \frac{\tilde f_k}{k^2} \phi_k(x)
+        = 2 \operatorname{Re} \sum_{k=1}^K \frac{\tilde f_k}{k^2} e^{ikx}.
+    \end{equation*}
+    It is real-valued, because $\tilde f_{-k} = \overline{\tilde f_k}$ for real-valued $f$.
+
+    This is the Fourier--Galerkin solution of \Cref{ex:Laplace equation by Fourier-Galerkin} with the integrals $\hat f_k$ replaced by the sums $\tilde f_k$,
+    that is, by the trapezoidal rule on the nodes.
+    The $\tilde f_k$ are computed with the FFT, and no numerical integration is needed.
+\end{example}
+
+\begin{remark}[\Cref{ex:Laplace equation by Fourier collocation} compared with Fourier--Galerkin]
+    If $f \in H^1_p(0,2\pi)$, then $\tilde f_k = \sum_{m \in \mathbb Z} \hat f_{k + Nm}$, and hence
+    \begin{equation*}
+        u - u_N
+        = \underbrace{\sum_{|k| > K} \frac{\hat f_k}{k^2} \phi_k}_{u - Q_N u}
+        - \sum_{0 < |k| \le K} \frac{1}{k^2} \Big( \sum_{m \ne 0} \hat f_{k + Nm} \Big) \phi_k.
+    \end{equation*}
+    The first term is the error of the Fourier--Galerkin method, and the second one comes from aliasing.
+    The aliasing error lies in the low frequencies, where the factor $k^{-2}$ does not help.
+    Arguing as for $R_N$, for $f \in H^m_p(0,2\pi)$ with integer $m \ge 1$ we obtain
+    \begin{equation*}
+        \|u - u_N\|_{H^1(0,2\pi)} \le C N^{-m} \|f^{(m)}\|_{L^2(0,2\pi)},
+    \end{equation*}
+    a bound with one power of $N$ less than the one for Fourier--Galerkin.
+    For $f \in C^\infty_p([0,2\pi])$ both methods converge faster than any power of $N$.
+\end{remark}
+
 \subsection*{Exercises}
 
 \begin{exercises}
@@ -240,7 +301,7 @@ Now is a good time for an example.
     We will discuss numerical integration in the next class.
     You can avoid this difficulty by using a library for numerical integration. In \texttt{julia} you can use \texttt{Integrals.jl}.
 
-Code the corresponding real Fourier collocation method in $S_N^{\mathbb R}$, with $N=2K+1$ and nodes $x_j=2\pi j/N$ for $j=0,\dots,N-1$. Use the discrete coefficients $\tilde f_k=N^{-1}\sum_j f(x_j)e^{-ikx_j}$ for $-K\le k\le K$; real samples give conjugate pairs. Solvability requires $\sum_j f(x_j)=0$. Continuous mean zero alone does not imply this. If necessary replace the samples by $f_j^0=f(x_j)-N^{-1}\sum_l f(x_l)$, explicitly solving for the projected load. Fix the solution by requiring $\sum_j u_N(x_j)=0$.
+    Code the Fourier collocation method in \Cref{ex:Laplace equation by Fourier collocation}, computing the discrete coefficients $\tilde f_k$ with the FFT.
 
     Compare the numerical errors as a function of $N$.
 \end{exercises}

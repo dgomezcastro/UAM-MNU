@@ -77,9 +77,9 @@
     <tr>
       <th rowspan="4">Spectral methods</th>
       <td>8</td>
-      <td>Introduction: Galerkin v colocation</td>
+      <td>Introduction: Galerkin v collocation</td>
       <td>Chapter 5</td>
-      <td><a href="lectures/spectral/intro/colocationChebyshev.ipynb">colocationChebyshev.ipynb</a></td>
+      <td><a href="lectures/spectral/intro/collocationChebyshev.ipynb">collocationChebyshev.ipynb</a></td>
       <td>-</td>
     </tr><tr>
       <td>9</td>
