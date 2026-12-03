@@ -115,7 +115,8 @@
 \begin{frame}{Gauss quadrature}
     \small
     \begin{theorem}[Gauss quadrature]
-        Let $p_k$ be orthogonal in $L^2_w(-1,1)$, $x_0, \dots, x_N$ the roots of $p_{N+1}$,\\ and $w_j$ such that the rule is exact for $x^k$, $0 \le k \le N$. Then $w_j > 0$ and
+        Let $p_k$ be orthogonal polynomials in $L^2_w(-1,1)$, $\degree p_k = k$, $x_0, \dots, x_N$ the roots of $p_{N+1}$,\\
+        and $w_j$ such that the rule is exact for $x^k$, $0 \le k \le N$. Then $w_j > 0$ and
         \[
             \sum_{j=0}^N p(x_j) w_j = \int_{-1}^1 p(x) w(x) \diff x \qquad \forall p \in \R_{2N+1}[x].
         \]
@@ -134,7 +135,7 @@
 \begin{frame}{Gauss--Lobatto quadrature}
     For boundary-value problems we want the end points $\pm1$ among the nodes.
     \begin{theorem}[Gauss--Lobatto with Jacobi weights]
-        Let $w_{\alpha,\beta}(x) = (1-x)^\alpha(1+x)^\beta$, $\alpha, \beta > -1$, with orthogonal (Jacobi) polynomials $J_k^{(\alpha,\beta)}$. Take
+        Let $w_{\alpha,\beta}(x) = (1-x)^\alpha(1+x)^\beta$, $\alpha, \beta > -1$,\\ with orthogonal (Jacobi) polynomials $J_k^{(\alpha,\beta)}$ of degree $k$. Take
         \[
             x_0 = -1, \quad x_N = 1, \quad x_1, \dots, x_{N-1} \text{ the zeros of } \tfrac{\diff}{\diff x} J_N^{(\alpha,\beta)},
         \]
