@@ -258,10 +258,12 @@
               \[
                   k^2 c_k = \tilde f_k, \qquad -K \le k \le K.
               \]
-        \item $k = 0$: we need $\sum_j f(x_j) = 0$, which $\hat f_0 = 0$ does not imply \mbox{(try $f = \cos Nx$).}\\
-              In practice, subtract the mean of the samples, and fix $c_0 = 0$:
+        \item $k = 0$: we need $\tilde f_0 = 0$, which $\hat f_0 = 0$ does not imply \mbox{(try $f = \cos Nx$).}\\
+              We cheat a little: we solve for $f_N = f - \tilde f_0$, which is compatible, and fix $c_0 = 0$:
               \[
-                  u_N = \sum_{0 < |k| \le K} \frac{\tilde f_k}{k^2} \phi_k .
+                  u_N = \sum_{0 < |k| \le K} \frac{\tilde f_k}{k^2} \phi_k
+                  \qquad
+                  (f_N \text{ has the same } \tilde f_k \text{ for } k \ne 0).
               \]
     \end{itemize}
 \end{frame}

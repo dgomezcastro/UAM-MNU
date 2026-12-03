@@ -309,7 +309,17 @@ Now is a good time for an example.
     \end{equation*}
     It does not follow from $\hat f_0 = 0$: by aliasing, $\tilde f_0 = \sum_{m \in \mathbb Z} \hat f_{mN}$.
     For example, $f(x) = \cos(Nx)$ has $\hat f_0 = 0$, but $f(x_j) = 1$ for every $j$.
-    If necessary, we replace the samples by $f(x_j) - \tilde f_0$, which only changes the equation for $k = 0$.
+    If $\tilde f_0 \ne 0$, the collocation problem has no solution, and we cheat a little:
+    we modify $f$ so that the collocation problem becomes compatible.
+    We solve it for
+    \begin{equation*}
+        f_N = f - \tilde f_0 = f - \frac 1 N \sum_{j=0}^{N-1} f(x_j)
+    \end{equation*}
+    instead of $f$, that is, $-u_N''(x_j) = f(x_j) - \tilde f_0$.
+    The discrete Fourier coefficients of a constant vanish for $k \ne 0$ (\Cref{lem:discrete orthogonality} with $l = 0$),
+    so those of $f_N$ are $0$ for $k = 0$, and $\tilde f_k$ for $k \ne 0$.
+    Hence only the equation for $k = 0$ changes, and it becomes $0 = 0$.
+    The modification is small: since $\hat f_0 = 0$, the constant $\tilde f_0 = \sum_{m \ne 0} \hat f_{mN}$ is an aliasing error.
     As in the continuous problem, $c_0$ is not determined.
     We fix $c_0 = 0$, which means $\int_0^{2\pi} u_N = 0$, and also $\sum_{j} u_N(x_j) = 0$. Hence
     \begin{equation*}
