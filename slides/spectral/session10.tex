@@ -235,20 +235,18 @@
 \begin{frame}{Parseval for Chebyshev: continuous and discrete}
     \small
     Parseval: for $u = \sum_k \hat u_k T_k \in L^2_w(-1,1)$, \quad $\|u\|_w^2 = \pi \hat u_0^2 + \frac\pi2 \sum_{k \ge 1} \hat u_k^2$.
-    \begin{lemma}[Discrete Parseval inequality, Exercise 6.10]
+    \begin{lemma}[Discrete orthogonality, Exercise 6.10]
         At the Chebyshev--Gauss--Lobatto nodes $x_j = \cos\frac{j\pi}{N}$, with weights $w_j$, for $0 \le k, l \le N$,
         \[
             \sum_{j=0}^N T_k(x_j)\, T_l(x_j)\, w_j = \tilde\gamma_k \delta_{kl},
             \qquad
             \tilde\gamma_0 = \tilde\gamma_N = \pi, \quad \tilde\gamma_k = \tfrac\pi2 \ (0 < k < N).
         \]
-        Hence, for $v = \sum_{k=0}^N a_k T_k$: \ $\sum_j v(x_j)^2 w_j = \|v\|_w^2 + \frac\pi2 a_N^2$, \ and
-        \[
-            \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2\|v\|_w^2 .
-        \]
     \end{lemma}
     \begin{itemize}
         \item The only difference: $\tilde\gamma_N = 2\|T_N\|_w^2$, because $T_N(x_j) = (-1)^j$ at the nodes.
+        \item Exercise 6.10 (discrete Parseval): \
+              $\|v\|_w^2 \le \sum_j v(x_j)^2 w_j \le 2\|v\|_w^2$ \ for $v \in \R_N[x]$.
         \item For Fourier, the discrete version is an identity (Session 9).
     \end{itemize}
 \end{frame}
@@ -280,12 +278,9 @@
         \item $N+1$ equations for $N+1$ unknowns: no boundary conditions are needed.
         \item Multiply by $T_k(x_j)\, w_j$ and add over $j$ (discrete orthogonality):
               \[
-                  k^2 c_k = \tilde f_k =
-                  \begin{cases}
-                      \dfrac{1}{\pi} \sum_{j=0}^N f(x_j)\, T_k(x_j)\, w_j, & k = 0 \text{ or } k = N, \\[1ex]
-                      \dfrac{2}{\pi} \sum_{j=0}^N f(x_j)\, T_k(x_j)\, w_j, & 0 < k < N.
-                  \end{cases}
+                  k^2 c_k = \tilde f_k = \frac{1}{\tilde\gamma_k} \sum_{j=0}^N f(x_j)\, T_k(x_j)\, w_j, \qquad 0 \le k \le N,
               \]
+              where $\tilde\gamma_k = \sum_j T_k(x_j)^2 w_j$: \ $\tilde\gamma_0 = \tilde\gamma_N = \pi$, and $\tilde\gamma_k = \frac\pi2$ for $0 < k < N$.
         \item $T_k(x_j) = \cos\frac{kj\pi}{N}$: the $\tilde f_k$ are a discrete cosine transform, computed with the FFT.
         \item $k = 0$: we cheat as for Fourier, $f_N = f - \tilde f_0$, and fix $c_0 = 0$: \ $u_N^{\mathrm{coll}} = \sum_{k=1}^N \frac{\tilde f_k}{k^2} T_k$.
     \end{itemize}
