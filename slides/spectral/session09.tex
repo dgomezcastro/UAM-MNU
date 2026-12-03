@@ -6,7 +6,7 @@
 \session{session09}{Spectral methods}{Fourier series}
 {Section 6.1}
 {--}
-{6.1}
+{6.1--6.5}
 
 \begin{frame}{Plan for today}
     \begin{enumerate}
@@ -252,11 +252,12 @@
         \item Fourier collocation: $\hat f_k$ replaced by $\tilde f_k$ (FFT), plus an aliasing error.
     \end{itemize}
     \bigskip
-    \textbf{Practice.} Exercise 6.1:
+    \textbf{Practice.} Exercises 6.1--6.5:
     \begin{itemize}
-        \item Code the Fourier--Galerkin method for the periodic Laplacian\\ (use a library for the integrals $\hat f_k$).
-        \item Code the Fourier collocation method (compute the $\tilde f_k$ with the FFT).
-        \item Compare the errors as functions of $N$.
+        \item 6.1: code Fourier--Galerkin (use a library for the integrals $\hat f_k$)\\ and Fourier collocation (FFT for the $\tilde f_k$). Compare the errors.
+        \item 6.2: discrete orthogonality; the interpolant of a real function \mbox{need not be real.}
+        \item 6.3: $|x - \pi| \in H^1_p \setminus H^2_p$, and the rate $N^{-3/2}$.
+        \item 6.4--6.5: the Fourier differentiation matrix; smoothness and errors.
     \end{itemize}
     \bigskip
     \textbf{Next session:} orthogonal polynomials (non-periodic problems).

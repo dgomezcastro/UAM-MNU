@@ -73,3 +73,29 @@ We have that
 \subsection{Differentiation}
 
 When the $x_j$ are the Gauss--Lobatto points of \namedCref{ex:Chebyshev Gauss-Lobatto}, the coefficients of the differentiation matrices $\mat D_N$ of \Cref{sec:spectral collocation linear algebra} can be found explicitly in \cite[Section 2.4]{CanutoHussainiQuarteroniZang2011}.
+
+\subsection*{Exercises}
+\begin{exercises}
+    \ex Let $w = (1-x^2)^{-\frac 1 2}$. Use the change of variables $x = \cos \theta$ to prove the following.
+    \begin{enumerate}
+        \item $(T_k, T_l)_w = 0$ if $k \ne l$, \ $\|T_0\|_w^2 = \pi$, and $\|T_k\|_w^2 = \frac \pi 2$ for $k \ge 1$.
+        \item $T_k$ solves the Sturm--Liouville problem above. Hint: $\sqrt{1-x^2} \frac{\diff}{\diff x} = - \frac{\diff}{\diff \theta}$.
+        \item $\frac{\diff T_n}{\diff x} = n U_{n-1}$.
+    \end{enumerate}
+
+    \ex Let $x_j$ and $w_j$ be the Chebyshev--Gauss--Lobatto nodes and weights of \Cref{ex:Chebyshev Gauss-Lobatto}.
+    \begin{enumerate}
+        \item Prove directly that
+              \begin{equation*}
+                  \sum_{j=0}^N T_m(x_j) w_j = \int_{-1}^1 T_m(x) \frac{\diff x}{\sqrt{1-x^2}}, \qquad 0 \le m \le 2N-1,
+              \end{equation*}
+              and that the equality fails for $m = 2N$. Hint: in the variable $\theta$ this is the trapezoidal rule, and $T_m(x_j) = \cos \frac{mj\pi}{N}$.
+        \item Let $v = \sum_{k=0}^N a_k T_k \in \mathbb R_N[x]$. Prove that
+              \begin{equation*}
+                  \sum_{j=0}^N v(x_j)^2 w_j = \|v\|_w^2 + \frac \pi 2 a_N^2,
+                  \qquad \text{and hence} \qquad
+                  \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2 \|v\|_w^2 .
+              \end{equation*}
+              Hint: $2 T_k T_l = T_{k+l} + T_{|k-l|}$.
+    \end{enumerate}
+\end{exercises}

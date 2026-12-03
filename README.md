@@ -72,7 +72,7 @@
       <td>Finite-elements in d=2</td>
       <td>Chapter 4</td>
       <td><a href="lectures/finite-elements/d-greater-1/FEMlinear2dLaplaceDirichlet.ipynb">FEMlinear2dLaplaceDirichlet.ipynb</a></td>
-      <td>-</td>
+      <td>4.1-4.6</td>
     </tr>
     <tr>
       <th rowspan="4">Spectral methods</th>
@@ -80,19 +80,19 @@
       <td>Introduction: Galerkin v collocation</td>
       <td>Chapter 5</td>
       <td><a href="lectures/spectral/intro/collocationChebyshev.ipynb">collocationChebyshev.ipynb</a></td>
-      <td>-</td>
+      <td>5.1-5.5</td>
     </tr><tr>
       <td>9</td>
       <td>Fourier series</td>
       <td>6.1</td>
       <td>-</td>
-      <td>6.1</td>
+      <td>6.1-6.5</td>
     </tr><tr>
       <td>10</td>
       <td>Orthogonal polynomials</td>
       <td>6.2-6.5</td>
       <td><a href="lectures/spectral/basis/interpolationerror.ipynb">interpolationerror.ipynb</a></td>
-      <td>-</td>
+      <td>6.6-6.10</td>
     </tr>
     <tr>
       <td>11</td>

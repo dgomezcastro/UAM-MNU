@@ -198,4 +198,76 @@ If the basis $\phi_k$ is orthogonal in some scalar product, the elements of $\ma
     Pointwise evaluations are suitable for plotting. However, if we wanted to recover the basis coefficients we can use $\mat A_N^{-1}$.
 \end{remark}
 
+\subsection*{Exercises}
+\begin{exercises}
+    \ex Consider the collocation method of \Cref{ex:collocation Laplace Chebyshev}, with any nodes $1 = x_0 > x_1 > \cdots > x_N = -1$.
+    \begin{enumerate}
+        \item Prove that it has a unique solution $u_N \in \mathbb R_N[x]$.
+              Hint: if $f = 0$, then $u_N''$ is a polynomial of degree $N-2$ with $N-1$ zeros.
+        \item Prove that, if $f \in \mathbb R_{N-2}[x]$, then $u_N = u$.
+        \item Let $N = 2$ and $x_1 = 0$. Prove that $u_N(x) = \frac{f(0)}{2} (1 - x^2)$.
+              For $f(x) = \frac{\pi^2}{4} \cos \frac{\pi x}{2}$, compare $u_N(0)$ with the exact value $u(0) = 1$.
+    \end{enumerate}
+
+    \ex Let $x_j = \cos \frac{j \pi}{N}$, $j \in \{0, \dots, N\}$, be the Chebyshev--Gauss--Lobatto points.
+    \begin{enumerate}
+        \item Prove that $T_N(x_j) = (-1)^j$, and that $x_1, \dots, x_{N-1}$ are the zeros of $T_N'$.
+              Hint: differentiate $\cos(N\theta)$ with respect to $\theta$.
+        \item Prove that, for $k \ge 2$,
+              \begin{equation*}
+                  2 T_k = \frac{T_{k+1}'}{k+1} - \frac{T_{k-1}'}{k-1},
+              \end{equation*}
+              and that $T_0 = T_1'$ and $T_1 = \frac 1 4 T_2'$.
+        \item Deduce the matrix $\mat B_N$ of \Cref{sec:spectral collocation linear algebra} for the basis $T_0, \dots, T_N$.
+              Check that it is strictly upper triangular, and that
+              \begin{equation*}
+                  \mat B_3 =
+                  \begin{pmatrix}
+                      0 & 1 & 0 & 3 \\
+                      0 & 0 & 4 & 0 \\
+                      0 & 0 & 0 & 6 \\
+                      0 & 0 & 0 & 0
+                  \end{pmatrix}.
+              \end{equation*}
+    \end{enumerate}
+
+    \ex Let $L_0, \dots, L_N$ be the Lagrange polynomials of the nodes $x_0, \dots, x_N$, i.e., $L_k \in \mathbb R_N[x]$ and \mbox{$L_k(x_j) = \delta_{jk}$}.
+    \begin{enumerate}
+        \item Prove that $(\mat D_N)_{jk} = L_k'(x_j)$.
+        \item For $N = 2$ and the nodes $1, 0, -1$, compute
+              \begin{equation*}
+                  \mat D_2 =
+                  \begin{pmatrix}
+                      \frac 3 2  & -2 & \frac 1 2  \\
+                      \frac 1 2  & 0  & -\frac 1 2 \\
+                      -\frac 1 2 & 2  & -\frac 3 2
+                  \end{pmatrix}.
+              \end{equation*}
+              Check that the three rows of $\mat D_2^2$ are $(1, -2, 1)$. Why are they equal?
+        \item For any nodes, prove that the kernel of $\mat D_N$ is spanned by $(1, \dots, 1)^t$, that the kernel of $\mat D_N^2$ has dimension $2$, and that $\mat D_N^{N+1} = 0$.
+              Explain why two of the equations of $\mat D_N^2 \vec u = \vec f$ have to be replaced by boundary conditions.
+    \end{enumerate}
+
+    \ex For $N \in \{5, 10, \dots, 40\}$, compute numerically the condition number of the matrix $\mat A_N$ in the following cases:
+    \begin{enumerate}
+        \item monomials $1, x, \dots, x^N$ at equi-distant points;
+        \item monomials at the Chebyshev--Gauss--Lobatto points;
+        \item Chebyshev polynomials $T_0, \dots, T_N$ at the Chebyshev--Gauss--Lobatto points.
+    \end{enumerate}
+    Which choice would you use to recover the coefficients from the values?
+
+    \ex \label{ex:heat equation Chebyshev collocation}
+    Consider the heat equation $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$ in $(-1,1)$, with $u(t, \pm 1) = 0$ and $u(0,x) = \sin(\pi x)$.
+    Its solution is $u(t,x) = e^{-\pi^2 t} \sin (\pi x)$.
+    \begin{enumerate}
+        \item Prove that the Chebyshev collocation method at the Chebyshev--Gauss--Lobatto points gives a system of ODEs $\frac{\diff \vec U}{\diff t} = \mat L_N \vec U$ for the values at the interior nodes,
+              where $\mat L_N$ is obtained from $\mat D_N^2$ by removing the first and last rows and columns.
+        \item Compute the eigenvalues of $\mat L_N$ for $N \in \{8, 16, 32, 64\}$.
+              Check that they are real and negative, that the largest modulus grows like $N^4$, and that the eigenvalue of smallest modulus approximates $-\frac{\pi^2}{4}$. Why?
+        \item The explicit Euler method with time step $\tau$ is stable if $\tau |\lambda| \le 2$ for every eigenvalue $\lambda$ of $\mat L_N$.
+              Check numerically what happens for $\tau$ slightly above and below this threshold.
+        \item Solve the system with an implicit method, and plot the error at $t = 1$ as a function of $N$.
+    \end{enumerate}
+\end{exercises}
+
 \printbibliography[heading=subbibliography]

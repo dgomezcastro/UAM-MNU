@@ -58,7 +58,7 @@ Weierstrass' theorem implies that this system is complete in $L^2_w(-1,1)$, i.e.
         \lambda \int_{-1}^1 u_\lambda u_\mu w
          & = -\int_{-1}^1 \frac{\diff}{\diff x} \left( p \frac{\diff u_\lambda}{\diff x} \right) u_\mu + \int_{-1}^1 q u_\lambda u_\mu
         \\
-         & = -\int_{-1}^1 u_\lambda \frac{\diff}{\diff x} \left( p \frac{\diff u_\mu}{\diff x} \right) + \int_{-1}^1 q u_\lambda u_\mu     \\
+         & = -\int_{-1}^1 u_\lambda \frac{\diff}{\diff x} \left( p \frac{\diff u_\mu}{\diff x} \right) + \int_{-1}^1 q u_\lambda u_\mu \\
          & = \mu \int_{-1}^1 u_\lambda u_\mu w.
     \end{align*}
     If $\lambda \ne \mu$ then $(u_\lambda, u_\mu)_w = 0$. This proves the orthogonality of the polynomial eigenfunctions used below. For general solutions, endpoint regularity or flux conditions must be stated separately.
@@ -179,27 +179,27 @@ For collocation methods we will use the $(N+1) \times (N+1)$ differentiation mat
 \begin{equation*}
     \begin{pmatrix}
         \frac{\diff I_N u}{\diff x} (x_0) \\
-        \vdots                   \\
+        \vdots                            \\
         \frac{\diff I_N u}{\diff x} (x_{N})
     \end{pmatrix}
     =
     \mat D_N
     \begin{pmatrix}
-        u(x_0)      \\
-        \vdots      \\
+        u(x_0) \\
+        \vdots \\
         u(x_N)
     \end{pmatrix},
     \qquad
     \begin{pmatrix}
         \frac{\diff^2 I_N u}{\diff x^2} (x_0) \\
-        \vdots                       \\
+        \vdots                                \\
         \frac{\diff^2 I_N u}{\diff x^2} (x_{N})
     \end{pmatrix}
     =
     \mat D^{(2)}_N
     \begin{pmatrix}
-        u(x_0)      \\
-        \vdots      \\
+        u(x_0) \\
+        \vdots \\
         u(x_N)
     \end{pmatrix}.
 \end{equation*}
@@ -211,7 +211,7 @@ Since $\frac{\diff I_N u}{\diff x} \in \mathbb R_{N-1}[x]$ is interpolated exact
     \begin{equation*}
         \begin{dcases}
             -\frac{d^2 u_N }{dx^2} (x_j) = f(x_j) & \text{for } j \in \{1, \dots, N-1\} \\
-            u_N(x_0) = g(x_0),                                                           \\
+            u_N(x_0) = g(x_0),                                                          \\
             u_N (x_N) = g(x_N)
         \end{dcases}
     \end{equation*}
@@ -219,14 +219,14 @@ Since $\frac{\diff I_N u}{\diff x} \in \mathbb R_{N-1}[x]$ is interpolated exact
     Using these matrices we can write the system in block form as
     \begin{equation*}
         \begin{pmatrix}
-            \vec e_0^t                      \\
-            -\mat Z_N \mat D_N^{(2)}     \\
+            \vec e_0^t               \\
+            -\mat Z_N \mat D_N^{(2)} \\
             \vec e_N^t
         \end{pmatrix}
         \begin{pmatrix}
             u_N(x_0)      \\
             u_N (x_1)     \\
-            \vdots      \\
+            \vdots        \\
             u_N (x_{N-1}) \\
             u_N(x_N)
         \end{pmatrix}
@@ -240,3 +240,25 @@ Since $\frac{\diff I_N u}{\diff x} \in \mathbb R_{N-1}[x]$ is interpolated exact
     \end{equation*}
     where $\vec e_0, \vec e_N$ are the first and last vectors of the canonical basis of $\mathbb R^{N+1}$ and $\mat Z_N \in \mathbb R^{(N-1) \times (N+1)}$ is the matrix that extracts the central $N-1$ rows, i.e. $\mat Z_N = \big( \vec 0 \mid \mat I_{N-1} \mid \vec 0 \big)$.
 \end{example}
+
+\subsection*{Exercises}
+\begin{exercises}
+    \ex Let $L_0, \dots, L_N$ be the Lagrange polynomials of the nodes $x_0, \dots, x_N$.
+    \begin{enumerate}
+        \item Prove that $I_N v = \sum_{j=0}^N v(x_j) L_j$, and that $\Lambda_N = \max_{x \in [-1,1]} \sum_{j=0}^N |L_j(x)|$.
+              Hint: for the lower bound, let $x^*$ be a point where the maximum is attained, and take $v$ piece-wise linear such that $v(x_j)$ is the sign of $L_j(x^*)$.
+        \item Compute $\Lambda_N$ numerically for $N \in \{2, \dots, 30\}$ for the equi-distant nodes, the Chebyshev nodes $\cos \frac{(2k+1)\pi}{2N+2}$, and the Chebyshev--Gauss--Lobatto nodes $\cos \frac{k\pi}{N}$.
+              Check that it grows exponentially in the first case, and like $\frac 2 \pi \log N$ in the other two.
+    \end{enumerate}
+
+    \ex Let $n \ge 1$ and let $T_n$ be the Chebyshev polynomial of \Cref{sec:Chebyshev polynomials}.
+    \begin{enumerate}
+        \item Prove that $2^{1-n} T_n$ has leading coefficient $1$, and that it takes the values $\pm 2^{1-n}$, with alternating signs, at the $n+1$ points $\cos \frac{j\pi}{n}$, $j \in \{0, \dots, n\}$.
+        \item Prove that every polynomial $p$ of degree $n$ with leading coefficient $1$ satisfies
+              \begin{equation*}
+                  \max_{x \in [-1,1]} |p(x)| \ge 2^{1-n}.
+              \end{equation*}
+              Hint: if not, $2^{1-n} T_n - p$ has degree at most $n-1$, and changes sign $n$ times.
+        \item Deduce that the Chebyshev nodes minimise $\max_{x \in [-1,1]} \prod_{k=0}^N |x - x_k|$ among all choices of $N+1$ nodes in $[-1,1]$.
+    \end{enumerate}
+\end{exercises}

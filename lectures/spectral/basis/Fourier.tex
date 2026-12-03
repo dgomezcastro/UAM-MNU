@@ -36,6 +36,7 @@ Thus
 \end{equation*}
 
 \begin{example}
+    \label{ex:Fourier coefficients of a step function}
     Let
     \begin{equation*}
         u(x) = \begin{dcases}
@@ -304,4 +305,53 @@ Now is a good time for an example.
     Code the Fourier collocation method in \Cref{ex:Laplace equation by Fourier collocation}, computing the discrete coefficients $\tilde f_k$ with the FFT.
 
     Compare the numerical errors as a function of $N$.
+
+    \ex Let $x_j = \frac{2\pi j}{N}$, $j \in \{0, \dots, N-1\}$.
+    \begin{enumerate}
+        \item Prove the discrete orthogonality relation. Hint: it is the sum of a geometric progression.
+        \item Deduce that $\psi_j(x_l) = \delta_{jl}$, and that $I_N u = \sum_{k=-N/2}^{N/2-1} \tilde u_k \phi_k$.
+        \item Let $N$ be even. Prove that $I_N \big( \sin \frac{Nx}{2} \big) = 0$ and $I_N \big( \cos \frac{Nx}{2} \big) = e^{-i\frac{N}{2}x}$.
+              In particular, the interpolant of a real-valued function need not be real-valued.
+        \item Let $N = 2K+1$, and use the symmetric frequencies $-K, \dots, K$.
+              Prove that $\tilde u_{-k} = \overline{\tilde u_k}$ if $u$ is real-valued, so that the interpolant is real-valued.
+    \end{enumerate}
+
+    \ex \label{ex:Fourier coefficients of a kink}
+    Let $u(x) = |x - \pi|$ for $x \in [0,2\pi]$.
+    \begin{enumerate}
+        \item Prove that $\hat u_0 = \frac \pi 2$, that $\hat u_k = \frac{2}{\pi k^2}$ for $k$ odd, and that $\hat u_k = 0$ for $k \ne 0$ even.
+        \item Prove that $u \in H^1_p(0,2\pi)$, but $u \notin H^2_p(0,2\pi)$.
+        \item \Cref{thm:Fourier truncation of periodic function} with $m = 1$ gives $\|u - P_N u\|_{L^2(0,2\pi)} \le C N^{-1}$.
+              Compare the series of $|\hat u_k|^2$ with an integral to prove that, in fact, there are constants $0 < c \le C$ such that
+              \begin{equation*}
+                  c N^{-\frac 3 2} \le \|u - P_N u\|_{L^2(0,2\pi)} \le C N^{-\frac 3 2}.
+              \end{equation*}
+    \end{enumerate}
+
+    \ex Let $N = 2K+1$, and let $I_N$ be the interpolation with the frequencies $-K, \dots, K$.
+    Let $\mat D_N$ be the Fourier differentiation matrix, which maps the values $u(x_j)$ to the values $\frac{\diff}{\diff x}(I_N u) (x_j)$.
+    \begin{enumerate}
+        \item Prove that, for $|k| \le K$, the vector $\big( \phi_k(x_j) \big)_{j=0}^{N-1}$ is an eigenvector of $\mat D_N$ with eigenvalue $ik$.
+        \item Deduce that $\mat D_N$ is a real skew-symmetric matrix, and that it is circulant: $(\mat D_N)_{jl}$ depends only on $j - l$ modulo $N$.
+        \item Using that $\psi_0(x) = \frac{\sin (Nx/2)}{N \sin (x/2)}$, prove that
+              \begin{equation*}
+                  (\mat D_N)_{jl} = \frac{(-1)^{j-l}}{2 \sin \frac{(j-l)\pi}{N}} \quad \text{for } j \ne l,
+                  \qquad
+                  (\mat D_N)_{jj} = 0.
+              \end{equation*}
+        \item Prove that the eigenvalues of $\mat D_N^2$ are $-k^2$, $|k| \le K$.
+              Compare their growth in $N$ with the one in \Cref{ex:heat equation Chebyshev collocation}.
+    \end{enumerate}
+
+    \ex Using the FFT, compute $I_N u$ for
+    \begin{enumerate}
+        \item $u(x) = e^{\sin x}$;
+        \item $u(x) = |\sin x|^3$;
+        \item $u(x) = |x - \pi|$, the function of \Cref{ex:Fourier coefficients of a kink};
+        \item the discontinuous function of \Cref{ex:Fourier coefficients of a step function}.
+    \end{enumerate}
+    Plot the errors, measured in $L^2$ and sampled in $L^\infty$, as functions of $N$, both in logarithmic and in semi-logarithmic scales.
+    Relate the rates you observe to the smoothness of each function.
+    For the discontinuous function, check that the overshoot of $P_N u$ near the jumps does not decrease as $N$ grows:
+    it is about $9\%$ of the size of the jump (Gibbs' phenomenon).
 \end{exercises}

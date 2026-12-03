@@ -98,8 +98,8 @@ Let $\Omega = (0,1) \times (0,1)$, $h = 1/N$, and
 consider the mesh $x_{ij} = (ih, j h) = (x_i, y_j)$ for $i, j \in \{0, \dots, N\}$. We have the sub-division
 \begin{equation*}
     \begin{aligned}
-        \mathcal T={}&\Big\{\trianglegenerated(h(i,j),h(i+1,j),h(i,j+1)):0\le i,j<N\Big\}\\
-        &\cup\Big\{\trianglegenerated(h(i,j),h(i-1,j),h(i,j-1)):1\le i,j\le N\Big\}.
+        \mathcal T={} & \Big\{\trianglegenerated(h(i,j),h(i+1,j),h(i,j+1)):0\le i,j<N\Big\}         \\
+                      & \cup\Big\{\trianglegenerated(h(i,j),h(i-1,j),h(i,j-1)):1\le i,j\le N\Big\}.
     \end{aligned}
 \end{equation*}
 See \Cref{fig:FEM d=2 triangles on uniform grid}.
@@ -200,6 +200,86 @@ For example, for the mass matrix we can compute, if $F_K \widehat z_{j_k} = x_{i
      & = |\det DF_K| \int_{\widehat K} \widehat\psi_{j_1} \widehat\psi_{j_2}.
 \end{align*}
 The computation of the stiffness matrix is a little more involved, since it will involve multiplying by the constant matrix $DF_K^{-1}$. It is a straight-forward computation with linear functions. This approach is more extensible to general settings.
+
+\subsection*{Exercises}
+\begin{exercises}
+    \ex \label{ex:quadratic Lagrange triangle}
+    Let $K$ be the triangle \eqref{eq:FEM d=2 K triangle}, and let $\lambda_1, \lambda_2, \lambda_3 \in \mathbb R_1[x,y]$ be its barycentric coordinates, i.e., the nodal basis of the linear Lagrange triangle: $\lambda_i(z_j) = \delta_{ij}$.
+    \begin{enumerate}
+        \item Prove that $\dim \mathbb R_k[x,y] = \frac{(k+1)(k+2)}{2}$.
+        \item Prove that the quadratic Lagrange triangle is a finite element:
+              if $v \in \mathbb R_2[x,y]$ vanishes at the vertices and at the mid-points of the edges, then $v = 0$ (see \Cref{lem:FEM unisolvence}).
+              Hint: on each edge, $v$ is a polynomial of degree $2$ in one variable with three zeros.
+              You may use that a polynomial of degree $k$ that vanishes on the line $\{\lambda_1 = 0\}$ is of the form $\lambda_1 q$ with $q \in \mathbb R_{k-1}[x,y]$.
+        \item Check that the nodal basis is
+              \begin{equation*}
+                  \psi_i = \lambda_i (2 \lambda_i - 1), \quad i \in \{1, 2, 3\},
+                  \qquad
+                  \psi_4 = 4 \lambda_2 \lambda_3,
+                  \qquad
+                  \psi_5 = 4 \lambda_1 \lambda_3,
+                  \qquad
+                  \psi_6 = 4 \lambda_1 \lambda_2 .
+              \end{equation*}
+        \item Explain why two quadratic Lagrange triangles that share an edge, and have the same values at its three nodes, glue into a continuous function.
+    \end{enumerate}
+
+    \ex Consider the bi-linear Lagrange rectangle on $K = (0,1)^2$.
+    \begin{enumerate}
+        \item Compute its nodal basis.
+        \item Prove that $\mathbb R_1[x,y] \subset \mathbb Q_1 \subset \mathbb R_2[x,y]$, and that both inclusions are strict.
+        \item Prove that the restriction of $v \in \mathbb Q_1$ to each side of $K$ is a polynomial of degree $1$ in one variable.
+              Deduce that, on a mesh of rectangles, the global interpolant is continuous.
+    \end{enumerate}
+
+    \ex \label{ex:uniform triangulation stencils}
+    Consider the uniform triangulation of \Cref{fig:FEM d=2 triangles on uniform grid}, with $h = 1/N$.
+    \begin{enumerate}
+        \item Compute $\iint_\Omega \nabla \varphi_{kl} \cdot \nabla \varphi_{ij}$ for every $(k,l)$, and deduce the five-point scheme above.
+              Notice that $x_{i+1,j-1}$ and $x_{i-1,j+1}$ share an edge with $x_{ij}$, but the corresponding entries vanish.
+        \item Prove that, if $f$ is constant, then $\frac{1}{h^2} \iint_\Omega f \varphi_{ij} = f$.
+        \item Compute the mass matrix:
+              $\iint_\Omega \varphi_{ij}^2 = \frac{h^2}{2}$, and $\iint_\Omega \varphi_{kl} \varphi_{ij} = \frac{h^2}{12}$ for each of the six neighbours $x_{kl}$ of $x_{ij}$.
+    \end{enumerate}
+
+    \ex Let $\mat T_h = h^{-2} \operatorname{tridiag}(-1, 2, -1) \in \mathbb R^{(N-1) \times (N-1)}$ be the finite-difference matrix in $d = 1$.
+    \begin{enumerate}
+        \item Prove that, for $k \in \{1, \dots, N-1\}$, the vector $\big( \sin(k \pi i h) \big)_{i=1}^{N-1}$ is an eigenvector of $\mat T_h$ with eigenvalue $\frac{4}{h^2} \sin^2 \frac{k \pi h}{2}$.
+        \item Ordering the unknowns $U_{ij}$ lexicographically, prove that the matrix of the five-point scheme is
+              $\mat A_h = \mat T_h \otimes \mat I + \mat I \otimes \mat T_h$, where $\otimes$ is the Kronecker product.
+        \item Prove that the eigenvalues of $\mat A_h$ are $\frac{4}{h^2} \left( \sin^2 \frac{k \pi h}{2} + \sin^2 \frac{l \pi h}{2} \right)$, for $k, l \in \{1, \dots, N-1\}$.
+              Deduce that its condition number is $\cot^2 \frac{\pi h}{2} \approx \frac{4}{\pi^2 h^2}$.
+    \end{enumerate}
+
+    \ex Let $K$ be a triangle with vertices $z_1, z_2, z_3$ and angles $\theta_1, \theta_2, \theta_3$ at these vertices, and let $\varphi_1, \varphi_2, \varphi_3$ be its nodal basis.
+    \begin{enumerate}
+        \item Prove that $\nabla \varphi_1$ is orthogonal to the edge $[z_2, z_3]$, and that $|\nabla \varphi_1| = 1/d_1$, where $d_1$ is the distance from $z_1$ to that edge.
+        \item Deduce the \emph{cotangent formula}
+              \begin{equation*}
+                  \int_K \nabla \varphi_1 \cdot \nabla \varphi_2 = - \frac 1 2 \cot \theta_3 .
+              \end{equation*}
+              Compare with \Cref{ex:local stiffness matrix triangle}, and explain the zero entries in \Cref{ex:uniform triangulation stencils}.
+        \item Assume that no triangle of $\mathcal T$ has an obtuse angle.
+              Prove that the off-diagonal entries of the stiffness matrix are non-positive,
+              and that the sum of the entries of each of its rows, before removing the boundary vertices, is zero.
+        \item Deduce a discrete maximum principle: if $f > 0$, then $u_h \ge 0$.
+              Hint: look at the equation of a vertex where $u_h$ attains its minimum.
+    \end{enumerate}
+
+    \ex Modify the accompanying notebook \texttt{FEMlinear2dLaplaceDirichlet.ipynb}.
+    \begin{enumerate}
+        \item Solve the problem in $\Omega = (0,1)^2$ with $f = 2 \pi^2 u$, where $u(x,y) = \sin(\pi x) \sin(\pi y)$ is the exact solution.
+              For several values of the maximum area of the triangles, compute the maximum of the errors at the vertices, $\max_i |u(x_i) - u_h(x_i)|$,
+              and estimate the order of convergence in $h$.
+        \item Repeat in the L-shaped domain $\Omega = (-1,1)^2 \setminus [0,1] \times [-1,0]$ with the exact solution, in polar coordinates,
+              \begin{equation*}
+                  u = r^{2/3} \sin \frac{2\theta}{3}, \qquad \theta \in \Big[0, \frac{3\pi}{2}\Big].
+              \end{equation*}
+              It is harmonic, so $f = 0$, but the Dirichlet data \mbox{$g = u$} on $\partial \Omega$ are not zero:
+              the right-hand side of the reduced system becomes $b_i - \sum_{j \in I_\partial} a_{ij} g(x_j)$.
+              Compare the orders of convergence. Which property of $u$ explains the difference?
+    \end{enumerate}
+\end{exercises}
 
 
 % The shape functions for two and three dimensional quadratic and cubic B-spline elements are constructed as tensor products of one-dimensional B-splines.
