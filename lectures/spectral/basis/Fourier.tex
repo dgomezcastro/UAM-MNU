@@ -88,13 +88,26 @@ We define the discrete Fourier coefficients
 \begin{equation*}
     \tilde u_k = \frac 1 N \sum_{j=0}^{N-1} u(x_j) \overline \phi_k(x_j), \qquad k \in \{-N/2, \dots, N/2-1\}.
 \end{equation*}
-We have the discrete orthogonality relation
-\begin{equation*}
-    \frac 1 N \sum_{j=0}^{N-1}  \phi_l(x_j) \overline \phi_k(x_j) = \frac 1 N \sum_{j=0}^{N-1} e^{i(l - k)x_j} = \begin{dcases}
-        1 & l - k \in N \mathbb Z , \\
-        0 & \text{otherwise}.
-    \end{dcases}
-\end{equation*}
+\begin{lemma}[Discrete orthogonality]
+    \label{lem:discrete orthogonality}
+    For $k, l \in \mathbb Z$ we have
+    \begin{equation*}
+        \frac 1 N \sum_{j=0}^{N-1}  \phi_l(x_j) \overline \phi_k(x_j) = \frac 1 N \sum_{j=0}^{N-1} e^{i(l - k)x_j} = \begin{dcases}
+            1 & l - k \in N \mathbb Z , \\
+            0 & \text{otherwise}.
+        \end{dcases}
+    \end{equation*}
+\end{lemma}
+\begin{proof}
+    Let $\omega = e^{2\pi i (l-k)/N}$. Since $x_j = \frac{2\pi j}{N}$, we have $e^{i(l-k)x_j} = \omega^j$,
+    so the sum is a geometric progression with ratio $\omega$.
+    Notice that $\omega = 1$ if and only if $l - k \in N\mathbb Z$.
+    If $l - k \in N\mathbb Z$, then all the terms are equal to $1$, and $\frac 1 N \sum_{j=0}^{N-1} \omega^j = 1$.
+    Otherwise $\omega \ne 1$ and, since $\omega^N = e^{2\pi i (l-k)} = 1$,
+    \begin{equation*}
+        \frac 1 N \sum_{j=0}^{N-1} \omega^j = \frac 1 N \, \frac{1 - \omega^N}{1 - \omega} = 0. \qedhere
+    \end{equation*}
+\end{proof}
 Thus, we have that
 \begin{equation*}
     u(x_j) = \sum_{k=-N/2}^{N/2-1} \tilde u_k \phi_k(x_j), \qquad j \in \{0, \dots, N-1\}.
@@ -107,11 +120,44 @@ We point out that $\psi_j (x_l) = \delta_{lj}$.
 
 \bigskip
 
-For the following aliasing identity assume, more specifically, $u\in H_p^m(0,2\pi)$ with integer $m\ge1$. Its Fourier coefficients are then absolutely summable. We define the \emph{aliasing error}
+For the following aliasing identity assume, more specifically, $u\in H_p^m(0,2\pi)$ with integer $m\ge1$. Its Fourier coefficients are then absolutely summable.
+\begin{lemma}[Aliasing]
+    \label{lem:aliasing}
+    Let $u \in H^1_p(0,2\pi)$. Then
+    \begin{equation*}
+        \tilde u_k = \sum_{m \in \mathbb Z} \hat u_{k + Nm}, \qquad k \in \{-N/2, \dots, N/2-1\}.
+    \end{equation*}
+\end{lemma}
+\begin{proof}
+    First, the Fourier coefficients of $u$ are absolutely summable.
+    The Fourier coefficients of $u'$ are $i n \hat u_n$ (integrate by parts, using that $u(0) = u(2\pi)$),
+    so Parseval's identity for $u'$ gives $\sum_{n \in \mathbb Z} n^2 |\hat u_n|^2 = \frac 1 {2\pi} \|u'\|^2_{L^2(0,2\pi)}$.
+    By the Cauchy--Schwarz inequality, and since $\sum_{n \ge 1} \frac 1 {n^2} = \frac{\pi^2}{6}$,
+    \begin{equation*}
+        \sum_{n \ne 0} |\hat u_n|
+        \le \Big( \sum_{n \ne 0} \frac 1 {n^2} \Big)^{\frac 1 2} \Big( \sum_{n \ne 0} n^2 |\hat u_n|^2 \Big)^{\frac 1 2}
+        = \sqrt{\frac \pi 6} \, \|u'\|_{L^2(0,2\pi)} < \infty.
+    \end{equation*}
+    Hence the Fourier series of $u$ converges uniformly in $[0,2\pi]$ to a continuous function.
+    Since it also converges to $u$ in $L^2(0,2\pi)$, and $u$ is continuous, its sum is $u$ at every point. In particular
+    \begin{equation*}
+        u(x_j) = \sum_{n \in \mathbb Z} \hat u_n \phi_n(x_j), \qquad j \in \{0, \dots, N-1\}.
+    \end{equation*}
+    We substitute this in the definition of $\tilde u_k$, and exchange the finite sum in $j$ with the series in $n$:
+    \begin{equation*}
+        \tilde u_k = \sum_{n \in \mathbb Z} \hat u_n \, \frac 1 N \sum_{j=0}^{N-1} \phi_n(x_j) \overline \phi_k(x_j).
+    \end{equation*}
+    By \Cref{lem:discrete orthogonality}, the inner sum is $1$ if $n = k + Nm$ for some $m \in \mathbb Z$, and $0$ otherwise.
+    Since the series converges absolutely, we can keep only these terms:
+    \begin{equation*}
+        \tilde u_k = \sum_{m \in \mathbb Z} \hat u_{k + Nm}. \qedhere
+    \end{equation*}
+\end{proof}
+We define the \emph{aliasing error}
 \begin{equation*}
     R_N u = \sum_{k=-N/2}^{N/2-1} \phi_k \sum_{\substack{m =-\infty \\ m \ne 0}}^{\infty} \hat u_{k + Nm}.
 \end{equation*}
-Since $\tilde u_k = \sum_{m \in \mathbb Z} \hat u_{k + Nm}$ (by the discrete orthogonality relation), we have that $I_N u = P_N u + R_N u$ and, by orthogonality,
+Since $\tilde u_k = \sum_{m \in \mathbb Z} \hat u_{k + Nm}$ (by \Cref{lem:aliasing}), we have that $I_N u = P_N u + R_N u$ and, by orthogonality,
 \begin{equation}
     \|u - I_N u\|^2_{L^2(0,2\pi)} = \|u - P_N u\|^2_{L^2(0,2\pi)} + \|R_N u\|^2_{L^2(0,2\pi)}.
 \end{equation}

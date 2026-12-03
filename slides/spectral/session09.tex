@@ -131,6 +131,27 @@
     \end{itemize}
 \end{frame}
 
+\begin{frame}{Proof of the discrete orthogonality}
+    \begin{lemma}[Discrete orthogonality]
+        For $k, l \in \mathbb Z$,
+        \[
+            \frac 1N \sum_{j=0}^{N-1} \phi_l(x_j)\, \overline{\phi_k(x_j)}
+            = \frac 1N \sum_{j=0}^{N-1} e^{i(l-k)x_j}
+            = \begin{cases} 1 & l - k \in N\mathbb Z, \\ 0 & \text{otherwise}. \end{cases}
+        \]
+    \end{lemma}
+    \begin{proofsteps}[Proof]
+        Let $\omega = e^{2\pi i (l-k)/N}$. Since $x_j = \frac{2\pi j}{N}$, we have $e^{i(l-k)x_j} = \omega^j$: a geometric progression.
+        \begin{itemize}
+            \item If $l - k \in N\mathbb Z$, then $\omega = 1$: all the terms are equal to $1$, and the mean is $1$.
+            \item Otherwise $\omega \ne 1$, and $\omega^N = e^{2\pi i (l-k)} = 1$, so
+                  \[
+                      \frac 1N \sum_{j=0}^{N-1} \omega^j = \frac 1N\, \frac{1 - \omega^N}{1 - \omega} = 0 .
+                  \]
+        \end{itemize}
+    \end{proofsteps}
+\end{frame}
+
 \begin{frame}{Aliasing}
     On the grid, high frequencies look like low ones: \ $e^{i(k + Nl)x_j} = e^{ikx_j}$ for $l \in \mathbb Z$.
     \medskip
@@ -153,6 +174,29 @@
               \]
     \end{itemize}
     \takeaway{Interpolation is (almost) as good as projection, and much cheaper.}
+\end{frame}
+
+\begin{frame}{Proof of the aliasing formula}
+    \small
+    \begin{lemma}[Aliasing]
+        If $u \in H^1_p(0,2\pi)$, then \ $\tilde u_k = \sum_{l \in \mathbb Z} \hat u_{k + Nl}$ \ for $k = -\tfrac N2, \dots, \tfrac N2 - 1$.
+    \end{lemma}
+    \begin{proofsteps}[Proof]
+        \begin{enumerate}
+            \item The $\hat u_n$ are summable, by Cauchy--Schwarz and Parseval for $u'$ (its coefficients are $in\hat u_n$):
+                  \[
+                      \sum_{n \ne 0} |\hat u_n|
+                      \le \Big( \sum_{n \ne 0} \frac 1{n^2} \Big)^{\frac 12} \Big( \sum_{n \ne 0} n^2 |\hat u_n|^2 \Big)^{\frac 12}
+                      = \sqrt{\frac \pi 6}\, \|u'\|_{L^2(0,2\pi)} .
+                  \]
+            \item So $Su$ converges uniformly, and $Su = u$ (both are continuous): \ $u(x_j) = \sum_n \hat u_n \phi_n(x_j)$.
+            \item Substitute in $\tilde u_k$, exchange the sums, and use the discrete orthogonality:
+                  \[
+                      \tilde u_k = \sum_{n \in \mathbb Z} \hat u_n\, \frac 1N \sum_{j=0}^{N-1} \phi_n(x_j)\, \overline{\phi_k(x_j)}
+                      = \sum_{l \in \mathbb Z} \hat u_{k + Nl} .
+                  \]
+        \end{enumerate}
+    \end{proofsteps}
 \end{frame}
 
 \begin{frame}{Differentiation}
