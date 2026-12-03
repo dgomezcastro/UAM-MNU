@@ -74,16 +74,133 @@ We have that
 
 When the $x_j$ are the Gauss--Lobatto points of \namedCref{ex:Chebyshev Gauss-Lobatto}, the coefficients of the differentiation matrices $\mat D_N$ of \Cref{sec:spectral collocation linear algebra} can be found explicitly in \cite[Section 2.4]{CanutoHussainiQuarteroniZang2011}.
 
+\subsection{Galerkin and collocation methods}
+
+By the orthogonality of the $T_k$ (\Cref{ex:Chebyshev orthogonality}) and the completeness of the polynomials in $L^2_w(-1,1)$,
+every $u \in L^2_w(-1,1)$ is $u = \sum_{k=0}^\infty \hat u_k T_k$, and we have Parseval's identity
+\begin{equation*}
+    \|u\|_w^2 = \pi \hat u_0^2 + \frac \pi 2 \sum_{k=1}^\infty \hat u_k^2.
+\end{equation*}
+At the Chebyshev--Gauss--Lobatto nodes there is a discrete version, which is only an inequality.
+\begin{lemma}[Discrete Parseval inequality]
+    \label{lem:Chebyshev discrete Parseval}
+    Let $x_j = \cos \frac{j\pi}{N}$ and $w_j$ be the Chebyshev--Gauss--Lobatto nodes and weights of \Cref{ex:Chebyshev Gauss-Lobatto}.
+    For $0 \le k, l \le N$,
+    \begin{equation*}
+        \sum_{j=0}^N T_k(x_j) T_l(x_j) w_j = \tilde \gamma_k \delta_{kl},
+        \qquad \text{where } \tilde \gamma_0 = \tilde \gamma_N = \pi \text{ and } \tilde \gamma_k = \frac \pi 2 \text{ for } 0 < k < N.
+    \end{equation*}
+    Hence, for $v = \sum_{k=0}^N a_k T_k \in \mathbb R_N[x]$,
+    \begin{equation*}
+        \sum_{j=0}^N v(x_j)^2 w_j = \|v\|_w^2 + \frac \pi 2 a_N^2,
+        \qquad \text{and} \qquad
+        \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2 \|v\|_w^2.
+    \end{equation*}
+\end{lemma}
+The only difference with the continuous orthogonality is $\tilde \gamma_N = \pi = 2 \|T_N\|_w^2$, because $T_N(x_j) = (-1)^j$ at the nodes.
+The proof is \Cref{ex:Chebyshev discrete norm}.\\
+For the Fourier series, the discrete version is an identity (\Cref{lem:discrete orthogonality}).
+
+\begin{example}[Galerkin method with Chebyshev polynomials]
+    \label{ex:Chebyshev-Galerkin}
+    As in \Cref{ex:Legendre-Galerkin}, we consider the operator of the Sturm--Liouville problem, now for the Chebyshev polynomials:
+    \begin{equation*}
+        -\sqrt{1-x^2} \frac{\diff}{\diff x} \left( \sqrt{1-x^2} \frac{\diff u}{\diff x} \right)
+        = -(1-x^2) \frac{\diff^2 u}{\diff x^2} + x \frac{\diff u}{\diff x} = f \qquad \text{in } (-1,1),
+    \end{equation*}
+    with $f \in L^2_w(-1,1)$ and the natural flux conditions $\sqrt{1-x^2}\, u'(x) \to 0$ as $x \to \pm 1$.
+    The left-hand side maps $T_k$ to $k^2 T_k$.
+    Multiplying by $v w$ and integrating by parts, the weak formulation is
+    \begin{equation*}
+        \int_{-1}^1 \sqrt{1-x^2}\, \frac{\diff u}{\diff x} \frac{\diff v}{\diff x} \diff x = (f, v)_w,
+    \end{equation*}
+    and testing with $v = T_k$ we obtain $k^2 (u, T_k)_w = (f, T_k)_w$.
+    For $k = 0$ this is the compatibility condition $\hat f_0 = 0$, and $u$ is only determined up to a constant.
+    Fixing $\hat u_0 = 0$,
+    \begin{equation*}
+        u = \sum_{k=1}^\infty \frac{\hat f_k}{k^2} T_k .
+    \end{equation*}
+    Galerkin's method in $V_N = \{ v \in \mathbb R_N[x] : (v, 1)_w = 0 \} = \operatorname{span} \{T_1, \dots, T_N\}$ gives, in the same way,
+    \begin{equation*}
+        u_N = \sum_{k=1}^N \frac{\hat f_k}{k^2} T_k = P_N u,
+        \qquad \text{and, by Parseval's identity,} \qquad
+        \|u - u_N\|_w^2 = \frac \pi 2 \sum_{k=N+1}^\infty \frac{\hat f_k^2}{k^4}.
+    \end{equation*}
+    To compute $u_N$ we need the $N$ integrals $\hat f_k = (f, T_k)_w / \|T_k\|_w^2$.
+\end{example}
+
+\begin{example}[Collocation method with Chebyshev polynomials]
+    \label{ex:Chebyshev collocation}
+    Consider the problem of \Cref{ex:Chebyshev-Galerkin}, now with $f \in C([-1,1])$, and the Chebyshev--Gauss--Lobatto nodes $x_j = \cos \frac{j\pi}{N}$.
+    The collocation method is to find $u_N \in \mathbb R_N[x]$ such that
+    \begin{equation*}
+        -(1-x_j^2) \frac{\diff^2 u_N}{\diff x^2}(x_j) + x_j \frac{\diff u_N}{\diff x}(x_j) = f(x_j), \qquad j \in \{0, \dots, N\}.
+    \end{equation*}
+    No boundary conditions are needed: these are $N+1$ equations for $N+1$ unknowns.\\
+    Let \mbox{$u_N = \sum_{k=0}^N c_k T_k$}, so that the left-hand side is $\sum_{k=0}^N k^2 c_k T_k(x_j)$.
+    Multiplying the $j$-th equation by $T_k(x_j) w_j$ and adding over $j$, \Cref{lem:Chebyshev discrete Parseval} gives
+    \begin{equation*}
+        k^2 c_k = \tilde f_k,
+        \qquad \text{where} \qquad
+        \tilde f_k = \frac{1}{\tilde \gamma_k} \sum_{j=0}^N f(x_j) T_k(x_j) w_j, \qquad 0 \le k \le N,
+    \end{equation*}
+    are the discrete Chebyshev coefficients of $f$.
+    By the same lemma, the matrix $(T_k(x_j))_{j,k}$ is invertible, so the two systems are equivalent.
+    Since $T_k(x_j) = \cos \frac{kj\pi}{N}$, the $\tilde f_k$ are a discrete cosine transform of the values $f(x_j)$,
+    which is computed with the FFT in $O(N \log N)$ operations.
+
+    For $k = 0$ we need $\tilde f_0 = 0$, which does not follow from $\hat f_0 = 0$.
+    As in \Cref{ex:Laplace equation by Fourier collocation}, we cheat a little: we solve the problem for $f_N = f - \tilde f_0$ instead of $f$.
+    The discrete coefficients of a constant vanish for $k \ne 0$ (\Cref{lem:Chebyshev discrete Parseval} with $l = 0$),
+    so those of $f_N$ are $0$ for $k = 0$, and $\tilde f_k$ for $k \ne 0$.
+    Fixing $c_0 = 0$,
+    \begin{equation*}
+        u_N = \sum_{k=1}^N \frac{\tilde f_k}{k^2} T_k .
+    \end{equation*}
+    This is the Galerkin solution of \Cref{ex:Chebyshev-Galerkin} with the coefficients $\hat f_k$ replaced by the discrete coefficients $\tilde f_k$.
+\end{example}
+
+\begin{remark}[\Cref{ex:Chebyshev collocation} compared with \Cref{ex:Chebyshev-Galerkin}]
+    Let $f \in C^1([-1,1])$.
+    Then $\theta \mapsto f(\cos \theta)$ is $2\pi$-periodic and $C^1$, and the $\hat f_m$ are its cosine coefficients,
+    so $\sum_m |\hat f_m| < \infty$ and $f(x_j) = \sum_{m=0}^\infty \hat f_m T_m(x_j)$, as in the proof of \Cref{lem:aliasing}.
+    Since \mbox{$T_m(x_j) = \cos \frac{mj\pi}{N}$}, we have $T_m(x_j) = T_k(x_j)$ whenever $m \equiv \pm k \pmod{2N}$,
+    and \Cref{lem:Chebyshev discrete Parseval} gives the aliasing formula
+    \begin{equation*}
+        \tilde f_k = \sum_{\substack{m \ge 0 \\ m \equiv \pm k \ (\mathrm{mod}\ 2N)}} \hat f_m
+        = \hat f_k + \sum_{\substack{m \ne k \\ m \equiv \pm k \ (\mathrm{mod}\ 2N)}} \hat f_m,
+        \qquad 0 \le k \le N.
+    \end{equation*}
+    Hence, denoting by $u_N^{\mathrm{Gal}}$ and $u_N^{\mathrm{coll}}$ the solutions of the two examples,
+    \begin{equation*}
+        u - u_N^{\mathrm{coll}}
+        = \underbrace{\sum_{k > N} \frac{\hat f_k}{k^2} T_k}_{u - u_N^{\mathrm{Gal}}}
+        - \underbrace{\sum_{k=1}^N \frac{1}{k^2} \Big( \sum_{\substack{m \ne k \\ m \equiv \pm k}} \hat f_m \Big) T_k}_{\text{aliasing error}}.
+    \end{equation*}
+    The two terms contain different $T_k$, so, by Parseval's identity,
+    \begin{equation*}
+        \|u - u_N^{\mathrm{coll}}\|_w^2
+        = \|u - u_N^{\mathrm{Gal}}\|_w^2 + \frac \pi 2 \sum_{k=1}^N \frac{1}{k^4} \Big( \sum_{\substack{m \ne k \\ m \equiv \pm k}} \hat f_m \Big)^2
+        \ge \|u - u_N^{\mathrm{Gal}}\|_w^2 .
+    \end{equation*}
+    Collocation has more error than Galerkin, and the aliasing error lies in the low frequencies, where the factor $k^{-2}$ does not help.
+    However, collocation is much cheaper: it only needs the $N+1$ values $f(x_j)$ and one FFT,
+    whereas Galerkin needs the $N$ integrals $(f, T_k)_w$, which in practice require a quadrature rule with more nodes.
+    For $f \in C^\infty([-1,1])$ both methods converge faster than any power of $N$.
+\end{remark}
+
 \subsection*{Exercises}
 \begin{exercises}
-    \ex Let $w = (1-x^2)^{-\frac 1 2}$. Use the change of variables $x = \cos \theta$ to prove the following.
+    \ex \label{ex:Chebyshev orthogonality}
+    Let $w = (1-x^2)^{-\frac 1 2}$. Use the change of variables $x = \cos \theta$ to prove the following.
     \begin{enumerate}
         \item $(T_k, T_l)_w = 0$ if $k \ne l$, \ $\|T_0\|_w^2 = \pi$, and $\|T_k\|_w^2 = \frac \pi 2$ for $k \ge 1$.
         \item $T_k$ solves the Sturm--Liouville problem above. Hint: $\sqrt{1-x^2} \frac{\diff}{\diff x} = - \frac{\diff}{\diff \theta}$.
         \item $\frac{\diff T_n}{\diff x} = n U_{n-1}$.
     \end{enumerate}
 
-    \ex Let $x_j$ and $w_j$ be the Chebyshev--Gauss--Lobatto nodes and weights of \Cref{ex:Chebyshev Gauss-Lobatto}.
+    \ex \label{ex:Chebyshev discrete norm}
+    Let $x_j$ and $w_j$ be the Chebyshev--Gauss--Lobatto nodes and weights of \Cref{ex:Chebyshev Gauss-Lobatto}.
     \begin{enumerate}
         \item Prove directly that
               \begin{equation*}

@@ -82,13 +82,13 @@ We define the Lebesgue constant
 \begin{equation*}
     \Lambda_N = \sup_{v \in C([-1,1]) \setminus \{0\}} \frac{\| I_N v \|_{L^\infty(-1,1)}}{\| v \|_{L^\infty(-1,1)}}.
 \end{equation*}
-It can be expressed as a function of the Lagrange polynomials $L_j$ based on the same points
+It can be expressed as a function of the Lagrange polynomials $\ell_j$ based on the same points
 \begin{equation*}
-    \Lambda_N = \max_{x \in [-1,1]} \sum_{j=0}^N |L_j(x)|.
+    \Lambda_N = \max_{x \in [-1,1]} \sum_{j=0}^N |\ell_j(x)|.
 \end{equation*}
 
 \paragraph{Interpolation error}
-We recall the formula \eqref{eq:Lagrange interpolation error estimate} for the interpolation error. It says that, for $u \in C^{N+1}([-1,1])$,
+We recall the formula \eqref{eq:Lagrange interpolation error estimate} for the interpolation error, a result from the basic course on numerical methods that we proved in \Cref{sec:Lagrange elements}. It says that, for $u \in C^{N+1}([-1,1])$,
 \begin{equation*}
     \| u - I_N u \|_{L^\infty(-1,1)} \le [u]_{W^{N+1,\infty}(-1,1)} \frac 1 {(N+1)!} \max_{x \in [-1,1]} \prod_{k=0}^N |x-x_k|.
 \end{equation*}
@@ -247,10 +247,10 @@ Since $\frac{\diff I_N u}{\diff x} \in \mathbb R_{N-1}[x]$ is interpolated exact
 
 \subsection*{Exercises}
 \begin{exercises}
-    \ex Let $L_0, \dots, L_N$ be the Lagrange polynomials of the nodes $x_0, \dots, x_N$.
+    \ex Let $\ell_0, \dots, \ell_N$ be the Lagrange polynomials of the nodes $x_0, \dots, x_N$.
     \begin{enumerate}
-        \item Prove that $I_N v = \sum_{j=0}^N v(x_j) L_j$, and that $\Lambda_N = \max_{x \in [-1,1]} \sum_{j=0}^N |L_j(x)|$.
-              Hint: for the lower bound, let $x^*$ be a point where the maximum is attained, and take $v$ piece-wise linear such that $v(x_j)$ is the sign of $L_j(x^*)$.
+        \item Prove that $I_N v = \sum_{j=0}^N v(x_j) \ell_j$, and that $\Lambda_N = \max_{x \in [-1,1]} \sum_{j=0}^N |\ell_j(x)|$.
+              Hint: for the lower bound, let $x^*$ be a point where the maximum is attained, and take $v$ piece-wise linear such that $v(x_j)$ is the sign of $\ell_j(x^*)$.
         \item Compute $\Lambda_N$ numerically for $N \in \{2, \dots, 30\}$ for the equi-distant nodes, the Chebyshev nodes $\cos \frac{(2k+1)\pi}{2N+2}$, and the Chebyshev--Gauss--Lobatto nodes $\cos \frac{k\pi}{N}$.
               Check that it grows exponentially in the first case, and like $\frac 2 \pi \log N$ in the other two.
     \end{enumerate}

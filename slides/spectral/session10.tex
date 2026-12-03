@@ -14,7 +14,7 @@
         \item Polynomial interpolation: Lebesgue constant, Chebyshev nodes, \mbox{Runge's phenomenon.}
         \item Gauss and Gauss--Lobatto quadrature.
         \item Legendre polynomials.
-        \item Chebyshev polynomials.
+        \item Chebyshev polynomials: Galerkin and collocation.
     \end{enumerate}
     \bigskip
     \takeaway{For non-periodic problems in $(-1,1)$ we replace $e^{ikx}$ by orthogonal polynomials, and the uniform grid by the zeros of these polynomials.}
@@ -56,13 +56,32 @@
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Polynomial interpolation}
+\begin{frame}{Polynomial interpolation and the Lagrange basis}
+    \small
     Given $N+1$ distinct nodes $x_0, \dots, x_N$: \ $I_N : C([-1,1]) \to \R_N[x]$, \ $I_N u(x_j) = u(x_j)$.
+    \begin{definition}[Lagrange polynomials]
+        For $j = 0, \dots, N$,
+        \[
+            \ell_j(x) = \prod_{m \ne j} \frac{x - x_m}{x_j - x_m} \in \R_N[x],
+            \qquad \text{so that} \qquad
+            \ell_j(x_k) = \delta_{jk}, \quad k = 0, \dots, N.
+        \]
+    \end{definition}
+    \begin{lemma}[Interpolation in the Lagrange basis]
+        Given distinct points $x_0, \dots, x_N \in [-1,1]$, for every $v \in C([-1,1])$, \ $I_N v = \sum_{j=0}^N v(x_j)\, \ell_j$.
+    \end{lemma}
+    \begin{proofsteps}[Proof]
+        Both sides are in $\R_N[x]$, and they agree at the $N+1$ points $x_k$.\\
+        Their difference is a polynomial of degree at most $N$ with $N+1$ zeros, so it vanishes.
+    \end{proofsteps}
+\end{frame}
+
+\begin{frame}{The Lebesgue constant}
+    \small
     \begin{definition}[Lebesgue constant]
         \[
-            \Lambda_N = \sup_{v \ne 0} \frac{\|I_N v\|_{L^\infty}}{\|v\|_{L^\infty}} = \max_{x \in [-1,1]} \sum_{j=0}^N |L_j(x)|,
+            \Lambda_N = \sup_{v \ne 0} \frac{\|I_N v\|_{L^\infty}}{\|v\|_{L^\infty}} .
         \]
-        where $L_j$ are the Lagrange polynomials of the nodes.
     \end{definition}
     \begin{remark}[Why $\Lambda_N$ matters]
         Since $I_N p = p$ for $p \in \R_N[x]$,
@@ -71,11 +90,14 @@
         \]
         $\Lambda_N$ grows exponentially for equi-distant nodes,\\ but only like $\frac{2}{\pi}\log N$ for Chebyshev nodes.
     \end{remark}
+    \begin{lemma}[Characterisation]
+        Given distinct points $x_0, \dots, x_N \in [-1,1]$, \ $\Lambda_N = \max_{x \in [-1,1]} \sum_{j=0}^N |\ell_j(x)|$.
+    \end{lemma}
 \end{frame}
 
 \begin{frame}{Interpolation error and Chebyshev nodes}
     \small
-    For $u \in C^{N+1}([-1,1])$:
+    From the basic course on numerical methods, for $u \in C^{N+1}([-1,1])$:
     \[
         \|u - I_N u\|_{L^\infty} \le \frac{[u]_{W^{N+1,\infty}}}{(N+1)!} \max_{x \in [-1,1]} \prod_{k=0}^N |x - x_k| .
     \]
@@ -126,7 +148,7 @@
         \begin{enumerate}
             \item Divide: $p = q\, p_{N+1} + r$ with $q, r \in \R_N[x]$.
             \item $\int q\, p_{N+1} w = 0$ (orthogonality), and $q\,p_{N+1}$ vanishes at the nodes. The rule is exact for $r$.
-            \item Positivity: apply the rule to $L_j^2 \in \R_{2N}[x]$: \ $w_j = \int L_j^2 w > 0$.
+            \item Positivity: apply the rule to $\ell_j^2 \in \R_{2N}[x]$: \ $w_j = \int \ell_j^2 w > 0$.
             \item Optimality: $\prod_j (x - x_j)^2 \in \R_{2N+2}[x]$ has zero sum but positive integral.
         \end{enumerate}
     \end{proofsteps}
@@ -208,6 +230,82 @@
         \item Approximation: $\|u - P_N u\|_{L^2_w} \le C N^{-m}\|u\|_{H^m_w}$;\\ the same for $I_N$ at these nodes ($m \ge 1$).
         \item Derivatives via $U_n(x) = \frac{\sin((n+1)\arccos x)}{\sin(\arccos x)}$: \ $T_n' = n U_{n-1}$. \mbox{Explicit $\mat D_N$ in Canuto et al.}
     \end{itemize}
+\end{frame}
+
+\begin{frame}{Parseval for Chebyshev: continuous and discrete}
+    \small
+    Parseval: for $u = \sum_k \hat u_k T_k \in L^2_w(-1,1)$, \quad $\|u\|_w^2 = \pi \hat u_0^2 + \frac\pi2 \sum_{k \ge 1} \hat u_k^2$.
+    \begin{lemma}[Discrete Parseval inequality, Exercise 6.10]
+        At the Chebyshev--Gauss--Lobatto nodes $x_j = \cos\frac{j\pi}{N}$, with weights $w_j$, for $0 \le k, l \le N$,
+        \[
+            \sum_{j=0}^N T_k(x_j)\, T_l(x_j)\, w_j = \tilde\gamma_k \delta_{kl},
+            \qquad
+            \tilde\gamma_0 = \tilde\gamma_N = \pi, \quad \tilde\gamma_k = \tfrac\pi2 \ (0 < k < N).
+        \]
+        Hence, for $v = \sum_{k=0}^N a_k T_k$: \ $\sum_j v(x_j)^2 w_j = \|v\|_w^2 + \frac\pi2 a_N^2$, \ and
+        \[
+            \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2\|v\|_w^2 .
+        \]
+    \end{lemma}
+    \begin{itemize}
+        \item The only difference: $\tilde\gamma_N = 2\|T_N\|_w^2$, because $T_N(x_j) = (-1)^j$ at the nodes.
+        \item For Fourier, the discrete version is an identity (Session 9).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Example: Chebyshev--Galerkin}
+    \small
+    \[
+        -\sqrt{1-x^2}\,\big(\sqrt{1-x^2}\, u'\big)' = -(1-x^2)\, u'' + x\, u' = f \quad \text{in } (-1,1)
+    \]
+    (with the natural flux conditions $\sqrt{1-x^2}\, u'(x) \to 0$ as $x \to \pm1$). It maps $T_k \mapsto k^2 T_k$.
+    \begin{itemize}
+        \item Weak form (multiply by $v w$): \ $\int_{-1}^1 \sqrt{1-x^2}\, u' v' = (f, v)_w$.\\ With $v = T_k$: \ $k^2 (u, T_k)_w = (f, T_k)_w$.
+        \item $k = 0$: compatibility $\hat f_0 = 0$; fix $\hat u_0 = 0$. \ Exact solution: \ $u = \sum_{k \ge 1} \frac{\hat f_k}{k^2} T_k$.
+        \item Galerkin in $V_N = \spannedby\{T_1, \dots, T_N\}$ gives $u_N^{\mathrm{Gal}} = \sum_{k=1}^N \frac{\hat f_k}{k^2} T_k = P_N u$, and by Parseval
+              \[
+                  \|u - u_N^{\mathrm{Gal}}\|_w^2 = \frac\pi2 \sum_{k > N} \frac{\hat f_k^2}{k^4} .
+              \]
+    \end{itemize}
+    \takeaway{We need the $N$ integrals $\hat f_k = (f, T_k)_w / \|T_k\|_w^2$.}
+\end{frame}
+
+\begin{frame}{Example: Chebyshev collocation}
+    \small
+    Same problem, with $f \in C([-1,1])$ and the nodes $x_j = \cos\frac{j\pi}{N}$.\\ Find $u_N = \sum_{k=0}^N c_k T_k$ such that
+    \[
+        -(1 - x_j^2)\, u_N''(x_j) + x_j\, u_N'(x_j) = f(x_j), \qquad j = 0, \dots, N.
+    \]
+    \begin{itemize}
+        \item $N+1$ equations for $N+1$ unknowns: no boundary conditions are needed.
+        \item Multiply by $T_k(x_j)\, w_j$ and add over $j$ (discrete orthogonality):
+              \[
+                  k^2 c_k = \tilde f_k =
+                  \begin{cases}
+                      \dfrac{1}{\pi} \sum_{j=0}^N f(x_j)\, T_k(x_j)\, w_j, & k = 0 \text{ or } k = N, \\[1ex]
+                      \dfrac{2}{\pi} \sum_{j=0}^N f(x_j)\, T_k(x_j)\, w_j, & 0 < k < N.
+                  \end{cases}
+              \]
+        \item $T_k(x_j) = \cos\frac{kj\pi}{N}$: the $\tilde f_k$ are a discrete cosine transform, computed with the FFT.
+        \item $k = 0$: we cheat as for Fourier, $f_N = f - \tilde f_0$, and fix $c_0 = 0$: \ $u_N^{\mathrm{coll}} = \sum_{k=1}^N \frac{\tilde f_k}{k^2} T_k$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Chebyshev collocation vs Chebyshev--Galerkin}
+    \begin{itemize}
+        \item Aliasing ($f \in C^1$): \ $T_m(x_j) = T_k(x_j)$ if $m \equiv \pm k \pmod{2N}$, so
+              \[
+                  \tilde f_k = \sum_{m \equiv \pm k \ (2N)} \hat f_m = \hat f_k + \sum_{m \ne k,\ m \equiv \pm k \ (2N)} \hat f_m .
+              \]
+        \item The error is the Galerkin error plus an aliasing error, on different $T_k$:
+              \[
+                  u - u_N^{\mathrm{coll}}
+                  = \underbrace{\sum_{k > N} \frac{\hat f_k}{k^2} T_k}_{u - u_N^{\mathrm{Gal}}}
+                  - \underbrace{\sum_{k=1}^N \frac{1}{k^2} \Big( \sum_{m \ne k,\ m \equiv \pm k} \hat f_m \Big) T_k}_{\text{aliasing error}} .
+              \]
+        \item By Parseval: \ $\|u - u_N^{\mathrm{coll}}\|_w^2 = \|u - u_N^{\mathrm{Gal}}\|_w^2 + \|\text{aliasing error}\|_w^2 \ge \|u - u_N^{\mathrm{Gal}}\|_w^2$.
+    \end{itemize}
+    \takeaway{Collocation has more error than Galerkin, but it is much cheaper:\\ $N+1$ values of $f$ and one FFT, instead of $N$ integrals.}
 \end{frame}
 
 \begin{frame}{Summary and practice}

@@ -117,6 +117,7 @@ It is also easy to see that the piece-wise linear interpolator maps $C^0 ([0,1])
 \end{exercises}
 
 \section{Lagrange's elements}
+\label{sec:Lagrange elements}
 
 The Lagrange element consists in taking $K=(0,1)$, $\mathcal P = \mathbb R_N[x]$, $N+1$ equi-distant points $x_i = \frac{i-1}{N}$ for $i= 1, \dots, N+1$, the nodal functions
 \begin{equation*}
@@ -126,10 +127,26 @@ The nodal basis is given by the Lagrange polynomials
 \begin{equation*}
     \psi_i(x) = \prod_{\substack{j = 1 \\ j \ne i}}^{N+1} \frac{x - x_j}{x_i - x_j} \text{ for } i=1, \dots, N+1.
 \end{equation*}
-The ``glueing'' is typically continuous, so we generate global basis of $H^1$ type. We recall the approximation estimate
+The ``glueing'' is typically continuous, so we generate global basis of $H^1$ type. We recall the approximation estimate, a result from the basic course on numerical methods,
 \begin{equation}
     \label{eq:Lagrange interpolation error estimate}
     u(x) - \mathcal I_K u(x) = \frac{\frac{\diff^{N+1}u}{\diff x^{N+1}} (\xi(x))}{(N+1)!} \prod_{i=1}^{N+1} (x - x_i), \qquad \text{for some } \xi(x) \in (0,1),
 \end{equation}
 valid for $u \in C^{N+1}([0,1])$.
+\begin{proof}
+    If $x$ is a node, both sides vanish. Otherwise, let $\omega(t) = \prod_{i=1}^{N+1} (t - x_i)$, so that $\omega(x) \ne 0$, and consider the auxiliary function
+    \begin{equation*}
+        g(t) = u(t) - \mathcal I_K u(t) - \frac{u(x) - \mathcal I_K u(x)}{\omega(x)} \, \omega(t), \qquad t \in [0,1].
+    \end{equation*}
+    Then $g \in C^{N+1}([0,1])$, and $g$ vanishes at the $N+2$ distinct points $x_1, \dots, x_{N+1}$, and $x$.
+    By Rolle's theorem, $g'$ vanishes at $N+1$ distinct points of $(0,1)$, one between each two consecutive zeros of $g$.
+    Repeating the argument, $g''$ vanishes at $N$ points, and so on, until $g^{(N+1)}$ vanishes at some $\xi(x) \in (0,1)$.
+    Since $\mathcal I_K u \in \mathbb R_N[x]$, and $\omega$ is a polynomial of degree $N+1$ with leading coefficient $1$,
+    we have $(\mathcal I_K u)^{(N+1)} = 0$ and $\omega^{(N+1)} = (N+1)!$. Hence
+    \begin{equation*}
+        0 = g^{(N+1)}(\xi(x)) = u^{(N+1)}(\xi(x)) - \frac{u(x) - \mathcal I_K u(x)}{\omega(x)} \, (N+1)!,
+    \end{equation*}
+    which is \eqref{eq:Lagrange interpolation error estimate}.
+\end{proof}
+The same proof works for any $N+1$ distinct nodes in any interval $[a,b]$, with $\xi(x) \in (a,b)$.
 This is a nice formula for $N$ fixed, but it behaves unexpectedly as $N \to \infty$ as we will discuss in \namedCref{sec:Runge's phenomenon}.
