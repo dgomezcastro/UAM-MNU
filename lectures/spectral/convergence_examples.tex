@@ -1,7 +1,16 @@
 \chapter{Convergence of spectral methods in some examples}
 \section{Chebyshev collocation for Laplace's equation}
 We now complete the details on \Cref{ex:collocation Laplace Chebyshev}. Convergence can be proven through consistency.
-The proof of consistency is, however, quite unpleasant.
+The consistency error is obtained by inserting the interpolant $I_N u$ of the exact solution at the nodes into the scheme.
+It satisfies the boundary conditions, but at the interior nodes
+\begin{equation*}
+    -\frac{\diff^2 (I_N u)}{\diff x^2}(x_k) - f(x_k) = \frac{\diff^2 (u - I_N u)}{\diff x^2}(x_k) \eqqcolon \tau_k, \qquad k \in \{1, \dots, N-1\},
+\end{equation*}
+which is not zero in general: interpolation and differentiation do not commute.
+Then $u_N - I_N u$ satisfies the scheme with data $-\tau_k$,
+and the stability estimate below (whose proof only uses the values of the data at the nodes) gives $\|u_N - I_N u\|_{H^1(-1,1)} \le C \max_k |\tau_k|$.
+The proof of consistency, that is, the estimate of $\max_k |\tau_k|$, is however quite unpleasant:
+it requires bounds for the second derivatives of the interpolation error.
 Let us now prove stability.
 Consider the Chebyshev weight $w(x) = (1-x^2)^{-\frac 1 2}$ and the weights in \namedCref{ex:Chebyshev Gauss-Lobatto}.
 Multiplying each equation by $u_N (x_k) w_k$ (notice that $u_N(x_0) = u_N(x_N) = 0$) and adding we have that
@@ -19,14 +28,27 @@ It can be proven (see \cite[Section 7.1]{CanutoHussainiQuarteroniZang2011}) that
 Since the weights are non-negative and $\sum_{k=0}^N w_k = \int_{-1}^1 w = \pi$, we have that
 \begin{align*}
     \frac 1 4 \int_{-1}^1 \left| \frac{\diff u_N}{\diff x} (x) \right|^2 \diff x
-     & \le \sum_{k=0}^N f(x_k) u_N(x_k) w_k                        \\
-     & \le \| f \|_{L^\infty(-1,1)} \| u_N \|_{L^\infty(-1,1)} \sum_{k=0}^N w_k   \\
+     & \le \sum_{k=0}^N f(x_k) u_N(x_k) w_k                                     \\
+     & \le \| f \|_{L^\infty(-1,1)} \| u_N \|_{L^\infty(-1,1)} \sum_{k=0}^N w_k \\
      & = \pi \| f \|_{L^\infty(-1,1)} \| u_N \|_{L^\infty(-1,1)}.
 \end{align*}
 Since $u_N(-1) = 0$, we have $|u_N(x)| = |\int_{-1}^x \frac{\diff u_N}{\diff x}| \le \sqrt 2 \|\frac{\diff u_N}{\diff x}\|_{L^2(-1,1)}$, and hence, using also Poincaré's inequality,
 \begin{equation*}
     \| u_N \|_{H^1(-1,1)} \le C \| f \|_{L^\infty(-1,1)}.
 \end{equation*}
+
+\begin{remark}[The Galerkin point of view]
+    Multiplying the $k$-th equation by $v(x_k) w_k$, with $v \in \mathbb R_N[x]$ and $v(\pm 1) = 0$,
+    and using again the exactness of the Gauss--Lobatto rule, the collocation method can be written as
+    \begin{equation*}
+        -\int_{-1}^1 \frac{\diff^2 u_N}{\diff x^2} v w \diff x = \sum_{k=0}^N f(x_k) v(x_k) w_k
+        \qquad \text{for all } v \in \mathbb R_N[x] \text{ with } v(\pm 1) = 0.
+    \end{equation*}
+    This is a Galerkin method for a weighted bilinear form, in which the integral of the right-hand side is replaced by the Gauss--Lobatto rule: a variational crime.
+    The inequality used above to prove stability is the coercivity of this bilinear form,
+    and \Cref{lem:Strang first lemma} bounds the error by the best approximation error plus the quadrature error of the right-hand side.
+    In this way the consistency error is measured in a weaker norm, no derivatives of the interpolation error are needed, and the resulting estimates are sharper.
+\end{remark}
 
 \section{Spectral approximation of Burgers' Equation}
 We follow \cite[Section 3.3]{CanutoHussainiQuarteroniZang2011}.
@@ -148,7 +170,7 @@ Written as a system of ODEs for the interior values, this reads
 \begin{equation}
     \begin{pmatrix}
         \frac{\diff}{\diff t} u_N(t,x_1)     \\
-        \vdots                    \\
+        \vdots                               \\
         \frac{\diff}{\diff t} u_N(t,x_{N-1}) \\
     \end{pmatrix}
     = - \mat Z_N
@@ -162,7 +184,7 @@ We recall \Cref{rem:pointwise evaluation plotting}.
 
 \subsection*{Exercises}
 \begin{exercises}
-\ex[] Solve some previous systems numerically.
+    \ex[] Solve some previous systems numerically.
 \end{exercises}
 
 \printbibliography[heading=subbibliography]

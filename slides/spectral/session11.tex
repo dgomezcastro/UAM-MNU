@@ -29,8 +29,12 @@
         -u_N''(x_k) = f(x_k), \quad k = 1, \dots, N-1, \qquad u_N(x_0) = u_N(x_N) = 0.
     \]
     \begin{itemize}
-        \item \textbf{Consistency:} the exact solution almost satisfies the scheme \mbox{(quite technical, we skip it).}
-        \item \textbf{Stability:} the discrete solution is bounded by the data, uniformly in $N$.
+        \item \textbf{Consistency:} $I_N u$ satisfies the boundary conditions, but not the equations:\\
+              $\tau_k = -(I_N u)''(x_k) - f(x_k) = (u - I_N u)''(x_k) \ne 0$ \mbox{(technical: we skip it).}
+        \item \textbf{Stability:} the discrete solution is bounded by the data, uniformly in $N$.\\
+              Hence $\|u_N - I_N u\|_{H^1} \le C \max_k |\tau_k|$.
+        \item \textbf{Galerkin view:} collocation is Galerkin with Gauss--Lobatto quadrature.\\
+              Strang's lemma (\hyperlink{session02}{Session~2}) gives sharper estimates.
     \end{itemize}
     \begin{theorem}[Stability]
         There is $C$ independent of $N$ such that
