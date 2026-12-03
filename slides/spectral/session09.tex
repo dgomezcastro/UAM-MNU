@@ -27,15 +27,14 @@
     \int_0^{2\pi} \phi_k \overline{\phi_l} = 2\pi\delta_{kl}.
     \)
     \begin{definition}[Fourier coefficients and truncation]
-        \vspace{-\abovedisplayskip}
         \[
             \hat u_k = \frac{1}{2\pi} \int_0^{2\pi} u(x)\, \overline{\phi_k(x)} \diff x,
             \qquad
-            Su = \sum_{k \in \mathbb Z} \hat u_k \phi_k,
-            \qquad
             P_N u = \sum_{k = -N/2}^{N/2 - 1} \hat u_k \phi_k \quad (N \text{ even}).
         \]
-        $S_N = \spannedby_{\mathbb C}\{\phi_k : -N/2 \le k \le N/2 - 1\}$.
+        Fourier series: $\sum_{k \in \mathbb Z} \hat u_k \phi_k$.
+        \quad
+        $\mathcal S_N^{\mathbb C} = \spannedby_{\mathbb C}\{\phi_k : -N/2 \le k \le N/2 - 1\}$.
     \end{definition}
     \begin{itemize}
         \item Parseval: $\|u\|^2_{L^2(0,2\pi)} = 2\pi \sum_k |\hat u_k|^2$.\\ Hence $P_N u \to u$ in $L^2$ for every $u \in L^2(0,2\pi)$.
@@ -106,7 +105,7 @@
         \]
     \end{proofsteps}
     \begin{itemize}
-        \item Consequence: $\inf_{\phi \in S_N} \|u - \phi\|_{H^k} \le C N^{k-m} \|u^{(m)}\|_{L^2}$.
+        \item Consequence: $\inf_{\phi \in \mathcal S_N^{\mathbb C}} \|u - \phi\|_{H^k} \le C N^{k-m} \|u^{(m)}\|_{L^2}$.
         \item If $u \in C^\infty_p$: faster than any power of $N$ (\alert{spectral accuracy}).
     \end{itemize}
 \end{frame}
@@ -189,7 +188,7 @@
                       \le \Big( \sum_{n \ne 0} \frac 1{n^2} \Big)^{\frac 12} \Big( \sum_{n \ne 0} n^2 |\hat u_n|^2 \Big)^{\frac 12}
                       = \sqrt{\frac \pi 6}\, \|u'\|_{L^2(0,2\pi)} .
                   \]
-            \item So $Su$ converges uniformly, and $Su = u$ (both are continuous): \ $u(x_j) = \sum_n \hat u_n \phi_n(x_j)$.
+            \item So $\sum_n \hat u_n \phi_n$ converges uniformly to $u$ (both are continuous): \ $u(x_j) = \sum_n \hat u_n \phi_n(x_j)$.
             \item Substitute in $\tilde u_k$, exchange the sums, and use the discrete orthogonality:
                   \[
                       \tilde u_k = \sum_{n \in \mathbb Z} \hat u_n\, \frac 1N \sum_{j=0}^{N-1} \phi_n(x_j)\, \overline{\phi_k(x_j)}
@@ -248,7 +247,7 @@
 \begin{frame}{Example: periodic Laplace equation by Fourier collocation}
     Same problem, with $f \in C_p([0,2\pi];\R)$. Let $N = 2K+1$ and $x_j = \frac{2\pi j}{N}$.
     \[
-        \text{Find } u_N = \sum_{k=-K}^{K} c_k \phi_k \in S_N^\R
+        \text{Find } u_N = \sum_{k=-K}^{K} c_k \phi_k \in \mathcal S_N^\R
         \text{ such that }
         -u_N''(x_j) = f(x_j), \qquad j = 0, \dots, N-1.
     \]

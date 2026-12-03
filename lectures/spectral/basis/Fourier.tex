@@ -13,9 +13,9 @@ For $u : (0,2\pi) \to \mathbb C$ we introduce the Fourier coefficients
 \begin{equation*}
     \hat u_k = \frac 1 {2\pi} \int_0^{2\pi} u(x) \overline \phi_k(x) \diff x.
 \end{equation*}
-The Fourier series is defined as
+The Fourier series of $u$ is
 \begin{equation*}
-    Su = \sum_{k=-\infty}^\infty \hat u_k \phi_k.
+    \sum_{k=-\infty}^\infty \hat u_k \phi_k.
 \end{equation*}
 As an approximation we use, for $N$ even, the trigonometric polynomials
 \begin{equation*}
@@ -24,7 +24,7 @@ As an approximation we use, for $N$ even, the trigonometric polynomials
 Recall that if $u$ is periodic and $C^1$ (or, more generally, Hölder continuous), then $P_N u \to u$ uniformly in $(0,2\pi)$. Continuity alone is not enough for uniform convergence.
 We also define the space
 \begin{equation*}
-    S_N = \operatorname{span}_{\mathbb C} \{ \phi_k : -N/2 \le k \le N/2 - 1\}.
+    \mathcal S_N^{\mathbb C} = \operatorname{span}_{\mathbb C} \{ \phi_k : -N/2 \le k \le N/2 - 1\}.
 \end{equation*}
 We recall Parseval's identity
 \begin{equation*}
@@ -57,7 +57,7 @@ If $u: (0,2\pi)\to \mathbb R$ is real-valued then $\hat u_{-k} = \overline{\hat 
 \begin{equation*}
     u(x) = \sum_{k=-\infty}^{\infty} a_k \cos k x + \sum_{k=-\infty}^\infty b_k \sin k x,
 \end{equation*}
-where $a_k = \operatorname{Re} \hat u_k$ and $b_k = -\operatorname{Im} \hat u_k$, i.e. $\hat u_k = a_k - i b_k$. Notice that, due to the asymmetric truncation, $P_N u$ need not be real-valued (the term $k = -N/2$ has no conjugate partner); taking the real part changes the approximation space. The general Fourier formulas below use the complex space $S_N$. For real-valued approximations one can instead use symmetric frequencies (for example, an odd number of modes).
+where $a_k = \operatorname{Re} \hat u_k$ and $b_k = -\operatorname{Im} \hat u_k$, i.e. $\hat u_k = a_k - i b_k$. Notice that, due to the asymmetric truncation, $P_N u$ need not be real-valued (the term $k = -N/2$ has no conjugate partner); taking the real part changes the approximation space. The general Fourier formulas below use the complex space $\mathcal S_N^{\mathbb C}$. For real-valued approximations one can instead use symmetric frequencies (for example, an odd number of modes).
 
 \subsection{Periodic functions}
 
@@ -201,7 +201,7 @@ The Fourier series of a discontinuous function can have oscillations near the di
 \end{proof}
 As a consequence
 \begin{equation*}
-    \inf_{\phi \in S_N} \|u - \phi\|_{H^k(0,2\pi)} \le C N^{k-m} \|u^{(m)}\|_{L^2(0,2\pi)}, \qquad \forall u \in H^{m}_p(0,2\pi).
+    \inf_{\phi \in \mathcal S_N^{\mathbb C}} \|u - \phi\|_{H^k(0,2\pi)} \le C N^{k-m} \|u^{(m)}\|_{L^2(0,2\pi)}, \qquad \forall u \in H^{m}_p(0,2\pi).
 \end{equation*}
 For integer $m\ge1$ (so that point values are defined), we can also prove that
 \begin{equation*}
@@ -242,9 +242,9 @@ Now is a good time for an example.
     \end{equation*}
     To retain real-valued approximations, choose $N=2K+1$ with $K\ge1$ and use the symmetric real space
     \begin{equation*}
-        S_N^{\mathbb R}=\operatorname{span}_{\mathbb R}\{1,\cos x,\sin x,\dots,\cos(Kx),\sin(Kx)\}.
+        \mathcal S_N^{\mathbb R}=\operatorname{span}_{\mathbb R}\{1,\cos x,\sin x,\dots,\cos(Kx),\sin(Kx)\}.
     \end{equation*}
-    Its $L^2$-orthogonal projection on real functions is $Q_Nu=\sum_{k=-K}^K\hat u_k\phi_k$. Conjugate pairs make this sum real. The Galerkin problem is to find $u_N\in V_N:=S_N^{\mathbb R}\cap V$ such that
+    Its $L^2$-orthogonal projection on real functions is $Q_Nu=\sum_{k=-K}^K\hat u_k\phi_k$. Conjugate pairs make this sum real. The Galerkin problem is to find $u_N\in V_N:=\mathcal S_N^{\mathbb R}\cap V$ such that
     \begin{equation*}
         \int_0^{2\pi}u_N'\phi'\,\diff x=\int_0^{2\pi}f\phi\,\diff x,
         \qquad\forall\phi\in V_N.
@@ -264,7 +264,7 @@ Now is a good time for an example.
         a(u,v) = \int_0^{2\pi} \frac{\diff u}{\diff x}\frac{\diff v}{\diff x}\,\diff x.
     \end{equation*}
     Due to the Poincaré--Wirtinger inequality this is a continuous, coercive, symmetric bilinear form on the real Hilbert space $V$ above. The weak formulation is given by \eqref{eq:Galerkin elliptic variational}, so the real versions of Lax--Milgram and Céa's lemma apply directly.
-    Let $h=N^{-1}$ and $V_h=V_N=V\cap S_N^{\mathbb R}$.
+    Let $h=N^{-1}$ and $V_h=V_N=V\cap \mathcal S_N^{\mathbb R}$.
     Let $u_h \in V_h$ solve \eqref{eq:Galerkin elliptic variational discrete}.
     Again notice that, since this is a very simple example, $u_h = u_N$.
     Then, due to \namedCref{lem:cea} we have that
@@ -283,11 +283,11 @@ Now is a good time for an example.
     \label{ex:Laplace equation by Fourier collocation}
     Consider the problem of \Cref{ex:Laplace equation by Fourier-Galerkin}, now with $f \in C_p([0,2\pi];\mathbb R)$, so that its point values are defined.
     As there, let $N = 2K+1$ with $K \ge 1$, and take the nodes $x_j = \frac{2\pi j}{N}$ for $j \in \{0, \dots, N-1\}$.
-    The collocation method is to find $u_N \in S_N^{\mathbb R}$ such that
+    The collocation method is to find $u_N \in \mathcal S_N^{\mathbb R}$ such that
     \begin{equation*}
         -\frac{\diff^2 u_N}{\diff x^2}(x_j) = f(x_j), \qquad j \in \{0, \dots, N-1\}.
     \end{equation*}
-    The periodic conditions are built into $S_N^{\mathbb R}$, and the node $2\pi$ is the same as $x_0 = 0$,
+    The periodic conditions are built into $\mathcal S_N^{\mathbb R}$, and the node $2\pi$ is the same as $x_0 = 0$,
     so we impose the equation at all the nodes: these are $N$ equations for $N$ unknowns.
 
     For $-K \le k, l \le K$ we have $|k - l| \le 2K < N$, so the discrete orthogonality relation reads

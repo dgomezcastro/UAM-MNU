@@ -64,7 +64,7 @@ To preserve real-valued solutions, use an odd number $N=2K+1$ of Fourier modes, 
     \label{eq:Fourier discrete solution}
     u_N(t,x) = \sum_{k=-K}^{K} \hat u_k(t) e^{ikx}.
 \end{equation}
-Here $\hat u_{-k}(t)=\overline{\hat u_k(t)}$ and $\hat u_0(t)\in\mathbb R$, so $u_N(t,\cdot)\in S_N^{\mathbb R}$ as defined in \Cref{ex:Laplace equation by Fourier-Galerkin}. The periodic boundary conditions are already imposed in the basis. Testing with $1$, $\cos(kx)$ and $\sin(kx)$ gives the following equivalent complex notation for the real weak formulation:
+Here $\hat u_{-k}(t)=\overline{\hat u_k(t)}$ and $\hat u_0(t)\in\mathbb R$, so $u_N(t,\cdot)\in \mathcal S_N^{\mathbb R}$ as defined in \Cref{ex:Laplace equation by Fourier-Galerkin}. The periodic boundary conditions are already imposed in the basis. Testing with $1$, $\cos(kx)$ and $\sin(kx)$ gives the following equivalent complex notation for the real weak formulation:
 \begin{equation*}
     \int_0^{2\pi} \left( \frac{\partial u_N}{\partial t} + u_N \frac{\partial u_N}{\partial x} - \nu \frac{\partial^2 u_N}{\partial x^2} \right) e^{-ikx} = 0,
     \qquad \text{for }k = -K,\dots,K.
@@ -95,7 +95,7 @@ and set the conditions
 \begin{equation*}
     \left( \frac{\partial u_N}{\partial t} + u_N \frac{\partial u_N}{\partial x} - \nu \frac{\partial^2 u_N}{\partial x^2} \right)\Bigg|_{x = x_j} = 0 , \qquad \forall t > 0, j \in \{0,\dots, N-1\}.
 \end{equation*}
-With $N=2K+1$, interpolation of real nodal values in $S_N^{\mathbb R}$ gives a real trigonometric polynomial. Its first and second derivatives are real, so the nodal ODE system below is a real system.
+With $N=2K+1$, interpolation of real nodal values in $\mathcal S_N^{\mathbb R}$ gives a real trigonometric polynomial. Its first and second derivatives are real, so the nodal ODE system below is a real system.
 \begin{remark}
     \label{rem:collocation solve in point-values}
     In previous examples like \namedCref{ex:collocation Laplace Chebyshev} it was easier to write the algebraic system of the collocation problem directly in the coefficients with respect to the basis, $\hat u_k(t)$.
