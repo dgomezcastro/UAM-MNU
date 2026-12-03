@@ -27,7 +27,7 @@
         -\big(p\, u'\big)' + q u = \lambda\, w\, u \quad \text{in } (-1,1), \qquad + \text{ suitable boundary conditions},
     \]
     with $p \in C^1$, $p > 0$ in $(-1,1)$; $q \ge 0$ bounded; weight $w \ge 0$ integrable; $\lambda$ the eigenvalue.
-    \begin{lemma}[Singular case $p(\pm1) = 0$]
+    \begin{lemma}[Degenerate case $p(\pm1) = 0$]
         If $u_\lambda, u_\mu \in C^2([-1,1])$ are eigenfunctions with $\lambda \ne \mu$, then
         \(
         (u_\lambda, u_\mu)_w \defeq \int_{-1}^1 u_\lambda u_\mu w = 0.
@@ -211,7 +211,7 @@
 
 \begin{frame}{Summary and practice}
     \begin{itemize}
-        \item Singular Sturm--Liouville problems $\Rightarrow$ orthogonal polynomials\\ (Legendre $w = 1$, Chebyshev $w = (1-x^2)^{-1/2}$).
+        \item Degenerate Sturm--Liouville problems $\Rightarrow$ orthogonal polynomials\\ (Legendre $w = 1$, Chebyshev $w = (1-x^2)^{-1/2}$).
         \item Interpolation: use the zeros of orthogonal polynomials,\\ not equi-distant nodes (Runge).
         \item Gauss quadrature: $N+1$ nodes, exact up to degree $2N+1$ \mbox{($2N-1$ for Gauss--Lobatto).}
         \item Error $O(N^{-m})$ for $u \in H^m$: spectral accuracy, also for non-periodic problems.
