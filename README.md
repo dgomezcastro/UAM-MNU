@@ -98,7 +98,7 @@
       <td>11</td>
       <td>Applications of spectral methods</td>
       <td>Chapter 7</td>
-      <td>-</td>
+      <td><a href="lectures/spectral/collocationChebyshevBurgers.ipynb">collocationChebyshevBurgers.ipynb</a></td>
       <td>7.1</td>
     </tr>
   </tbody>
