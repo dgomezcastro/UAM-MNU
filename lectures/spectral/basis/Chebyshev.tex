@@ -81,24 +81,21 @@ every $u \in L^2_w(-1,1)$ is $u = \sum_{k=0}^\infty \hat u_k T_k$, and we have P
 \begin{equation*}
     \|u\|_w^2 = \pi \hat u_0^2 + \frac \pi 2 \sum_{k=1}^\infty \hat u_k^2.
 \end{equation*}
-At the Chebyshev--Gauss--Lobatto nodes there is a discrete version, which is only an inequality.
-\begin{lemma}[Discrete Parseval inequality]
-    \label{lem:Chebyshev discrete Parseval}
+At the Chebyshev--Gauss--Lobatto nodes there is a discrete version of the orthogonality.
+\begin{lemma}[Discrete orthogonality]
+    \label{lem:Chebyshev discrete orthogonality}
     Let $x_j = \cos \frac{j\pi}{N}$ and $w_j$ be the Chebyshev--Gauss--Lobatto nodes and weights of \Cref{ex:Chebyshev Gauss-Lobatto}.
     For $0 \le k, l \le N$,
     \begin{equation*}
         \sum_{j=0}^N T_k(x_j) T_l(x_j) w_j = \tilde \gamma_k \delta_{kl},
         \qquad \text{where } \tilde \gamma_0 = \tilde \gamma_N = \pi \text{ and } \tilde \gamma_k = \frac \pi 2 \text{ for } 0 < k < N.
     \end{equation*}
-    Hence, for $v = \sum_{k=0}^N a_k T_k \in \mathbb R_N[x]$,
-    \begin{equation*}
-        \sum_{j=0}^N v(x_j)^2 w_j = \|v\|_w^2 + \frac \pi 2 a_N^2,
-        \qquad \text{and} \qquad
-        \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2 \|v\|_w^2.
-    \end{equation*}
 \end{lemma}
 The only difference with the continuous orthogonality is $\tilde \gamma_N = \pi = 2 \|T_N\|_w^2$, because $T_N(x_j) = (-1)^j$ at the nodes.
-The proof is \Cref{ex:Chebyshev discrete norm}.\\
+The proof is \Cref{ex:Chebyshev discrete norm}, where we also deduce the discrete Parseval inequality
+\begin{equation*}
+    \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2 \|v\|_w^2, \qquad v \in \mathbb R_N[x].
+\end{equation*}
 For the Fourier series, the discrete version is an identity (\Cref{lem:discrete orthogonality}).
 
 \begin{example}[Galerkin method with Chebyshev polynomials]
@@ -138,7 +135,7 @@ For the Fourier series, the discrete version is an identity (\Cref{lem:discrete 
     \end{equation*}
     No boundary conditions are needed: these are $N+1$ equations for $N+1$ unknowns.\\
     Let \mbox{$u_N = \sum_{k=0}^N c_k T_k$}, so that the left-hand side is $\sum_{k=0}^N k^2 c_k T_k(x_j)$.
-    Multiplying the $j$-th equation by $T_k(x_j) w_j$ and adding over $j$, \Cref{lem:Chebyshev discrete Parseval} gives
+    Multiplying the $j$-th equation by $T_k(x_j) w_j$ and adding over $j$, \Cref{lem:Chebyshev discrete orthogonality} gives
     \begin{equation*}
         k^2 c_k = \tilde f_k,
         \qquad \text{where} \qquad
@@ -151,7 +148,7 @@ For the Fourier series, the discrete version is an identity (\Cref{lem:discrete 
 
     For $k = 0$ we need $\tilde f_0 = 0$, which does not follow from $\hat f_0 = 0$.
     As in \Cref{ex:Laplace equation by Fourier collocation}, we cheat a little: we solve the problem for $f_N = f - \tilde f_0$ instead of $f$.
-    The discrete coefficients of a constant vanish for $k \ne 0$ (\Cref{lem:Chebyshev discrete Parseval} with $l = 0$),
+    The discrete coefficients of a constant vanish for $k \ne 0$ (\Cref{lem:Chebyshev discrete orthogonality} with $l = 0$),
     so those of $f_N$ are $0$ for $k = 0$, and $\tilde f_k$ for $k \ne 0$.
     Fixing $c_0 = 0$,
     \begin{equation*}
@@ -165,7 +162,7 @@ For the Fourier series, the discrete version is an identity (\Cref{lem:discrete 
     Then $\theta \mapsto f(\cos \theta)$ is $2\pi$-periodic and $C^1$, and the $\hat f_m$ are its cosine coefficients,
     so $\sum_m |\hat f_m| < \infty$ and $f(x_j) = \sum_{m=0}^\infty \hat f_m T_m(x_j)$, as in the proof of \Cref{lem:aliasing}.
     Since \mbox{$T_m(x_j) = \cos \frac{mj\pi}{N}$}, we have $T_m(x_j) = T_k(x_j)$ whenever $m \equiv \pm k \pmod{2N}$,
-    and \Cref{lem:Chebyshev discrete Parseval} gives the aliasing formula
+    and \Cref{lem:Chebyshev discrete orthogonality} gives the aliasing formula
     \begin{equation*}
         \tilde f_k = \sum_{\substack{m \ge 0 \\ m \equiv \pm k \ (\mathrm{mod}\ 2N)}} \hat f_m
         = \hat f_k + \sum_{\substack{m \ne k \\ m \equiv \pm k \ (\mathrm{mod}\ 2N)}} \hat f_m,
@@ -207,12 +204,12 @@ For the Fourier series, the discrete version is an identity (\Cref{lem:discrete 
                   \sum_{j=0}^N T_m(x_j) w_j = \int_{-1}^1 T_m(x) \frac{\diff x}{\sqrt{1-x^2}}, \qquad 0 \le m \le 2N-1,
               \end{equation*}
               and that the equality fails for $m = 2N$. Hint: in the variable $\theta$ this is the trapezoidal rule, and $T_m(x_j) = \cos \frac{mj\pi}{N}$.
+        \item Deduce \Cref{lem:Chebyshev discrete orthogonality}. Hint: $2 T_k T_l = T_{k+l} + T_{|k-l|}$.
         \item Let $v = \sum_{k=0}^N a_k T_k \in \mathbb R_N[x]$. Prove that
               \begin{equation*}
                   \sum_{j=0}^N v(x_j)^2 w_j = \|v\|_w^2 + \frac \pi 2 a_N^2,
                   \qquad \text{and hence} \qquad
                   \|v\|_w^2 \le \sum_{j=0}^N v(x_j)^2 w_j \le 2 \|v\|_w^2 .
               \end{equation*}
-              Hint: $2 T_k T_l = T_{k+l} + T_{|k-l|}$.
     \end{enumerate}
 \end{exercises}
